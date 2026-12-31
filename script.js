@@ -39,6 +39,15 @@
     const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
     if (!gl) return null;
 
+    // Software rasterizers (SwiftShader/llvmpipe) evaluate this full-screen shader on the CPU,
+    // which stalls the main thread for seconds. Use the lightweight CSS preloader instead.
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(
+      (debugInfo && gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) ||
+      gl.getParameter(gl.RENDERER) || ''
+    ).toLowerCase();
+    if (!renderer || renderer === 'webgl' || /swiftshader|llvmpipe|softpipe|software|microsoft basic/i.test(renderer)) return null;
+
     const vertSrc = `
       attribute vec2 a_pos;
       void main() {
@@ -553,6 +562,7 @@
     const venomWipe = createVenomInkWipe(inkCanvasEl);
 
     if (!venomWipe) {
+      inkCanvasEl?.remove();
       rootEl.setAttribute('data-loader', 'count');
       setTimeout(() => {
         preloaderEl.style.transition = 'opacity 0.7s ease';
@@ -673,8 +683,8 @@
         return;
       }
 
-      // Smooth 1.2s organic ink-spread from center (0% -> 100%)
-      const duration = 1200;
+      // Smooth 0.9s organic ink-spread from center (0% -> 100%)
+      const duration = 900;
       const start = performance.now();
       const step = (now) => {
         const t = Math.min(1, (now - start) / duration);
