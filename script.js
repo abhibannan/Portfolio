@@ -604,8 +604,9 @@
     };
 
     const tickWipe = (now) => {
-      // Clamp per-frame delta so a brief browser paint/decode spike never makes the Venom jump
-      const dt = Math.min(0.034, Math.max(0, (now - lastNow) / 1000));
+      // Clamp per-frame delta (250ms) so a tab-switch spike doesn't teleport the Venom,
+      // while slow frames still advance the wipe on wall-clock time.
+      const dt = Math.min(0.25, Math.max(0, (now - lastNow) / 1000));
       lastNow = now;
       elapsed += dt;
 
@@ -750,7 +751,7 @@
       }, { passive: true });
     }
 
-    // Exact watercolor closed-eye blink using portrait-closed.png (composited pixel-identical to portrait.png)
+    // Exact watercolor closed-eye blink using portrait-closed.webp (composited pixel-identical to portrait.webp)
     // Natural 2.6-4.8s cadence + occasional double blink + click portrait to blink; zero motion for prefers-reduced-motion
     const closedPhoto = document.getElementById('hero-photo-closed');
     if (closedPhoto && !reducedMotion.matches) {
@@ -2976,11 +2977,15 @@
           loadAboutVideo();
           observer.disconnect();
         }
-      }, { rootMargin: '800px 0px', threshold: 0.01 });
+      }, { rootMargin: '0px 0px', threshold: 0.01 });
       videoLoadObserver.observe(aboutSection);
     } else {
       loadAboutVideo();
     }
+
+    // Prefetch on intent so the clip is ready the moment the visitor asks for it.
+    runBtn.addEventListener('pointerenter', loadAboutVideo, { passive: true });
+    runBtn.addEventListener('focus', loadAboutVideo, { once: true });
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const START_AT = 0.0; // Set to exact seconds timestamp when eyes open
