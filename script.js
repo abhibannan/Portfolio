@@ -1000,334 +1000,328 @@
     let clock = 0;
 
     const tick = (now) => {
-      rafId = null;
-      clock = now * 0.001;
-      ctx.clearRect(0, 0, cw, ch);
+  rafId = null;
+  if (isTabHidden) return;
 
-      let anyActive = false;
+  clock = now * 0.001;
+  ctx.clearRect(0, 0, cw, ch);
 
-      for (let ii = 0; ii < iconStates.length; ii++) {
-        const st = iconStates[ii];
-        const cr = canvas.getBoundingClientRect();
-        const baseO = getBaseOrigin(st);
+  const cr = canvas.getBoundingClientRect();
+  let anyActive = false;
 
-        // Smooth magnetic pull on the icon itself (tugs toward escaping cursor while attacking!)
-        if (st.phase === 'burst' || st.phase === 'active') {
-          const mdx = st.curX - cr.left - baseO.x;
-          const mdy = st.curY - cr.top - baseO.y;
-          const mDist = Math.hypot(mdx, mdy);
+  ctx.fillStyle = '#030305';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
 
-          // Break leash and retract smoothly when cursor escapes past MAX_REACH (220px) or sits idle > 2.2s
-          if (mDist > MAX_REACH || now - st.lastMoveAt > 2200) {
-            st.extFrom = st.ext;
-            st.phase = 'retract';
-            st.phaseStart = now;
-            st.mtx = 0;
-            st.mty = 0;
-          } else {
-            const pull = Math.min(1, mDist / 90) * 11.5;
-            const inv = 1 / (mDist || 1);
-            st.mtx = mdx * inv * pull;
-            st.mty = mdy * inv * pull;
-          }
-        } else if (!st.hovered) {
-          st.mtx = 0;
-          st.mty = 0;
+  for (let ii = 0; ii < iconStates.length; ii++) {
+    const st = iconStates[ii];
+    const baseO = getBaseOrigin(st);
+
+    if (st.phase === 'burst' || st.phase === 'active') {
+      const mdx = st.curX - cr.left - baseO.x;
+      const mdy = st.curY - cr.top - baseO.y;
+      const mDist = Math.hypot(mdx, mdy);
+
+      if (mDist > MAX_REACH || now - st.lastMoveAt > 2200) {
+        st.extFrom = st.ext;
+        st.phase = 'retract';
+        st.phaseStart = now;
+        st.mtx = 0;
+        st.mty = 0;
+      } else {
+        const pull = Math.min(1, mDist / 90) * 11.5;
+        const inv = 1 / (mDist || 1);
+        st.mtx = mdx * inv * pull;
+        st.mty = mdy * inv * pull;
+      }
+    } else if (!st.hovered) {
+      st.mtx = 0;
+      st.mty = 0;
+    }
+
+    st.mx += (st.mtx - st.mx) * 0.22;
+    st.my += (st.mty - st.my) * 0.22;
+    const magMoving = Math.abs(st.mtx - st.mx) > 0.04 || Math.abs(st.mty - st.my) > 0.04;
+    if (!magMoving) {
+      st.mx = st.mtx;
+      st.my = st.mty;
+    }
+
+    const txRound = Math.round(st.mx * 100) / 100;
+    const tyRound = Math.round(st.my * 100) / 100;
+    if (txRound !== st.lastTx || tyRound !== st.lastTy) {
+      st.lastTx = txRound;
+      st.lastTy = tyRound;
+      st.el.style.transform = `translate3d(${txRound}px, ${tyRound}px, 0)`;
+    }
+
+    if (st.phase === 'idle') {
+      if (magMoving || st.hovered) anyActive = true;
+      continue;
+    }
+    anyActive = true;
+
+    const ox = baseO.x + st.mx;
+    const oy = baseO.y + st.my;
+
+    if (st.phase === 'burst') {
+      const p = Math.min(1, (now - st.phaseStart) / BURST_DUR);
+      st.ext = st.extFrom + (1 - st.extFrom) * easeOutBack(p);
+      if (p >= 1) {
+        st.phase = 'active';
+        st.ext = 1;
+      }
+    } else if (st.phase === 'active') {
+      st.ext += (1 - st.ext) * 0.16;
+    } else if (st.phase === 'retract') {
+      const p = Math.min(1, (now - st.phaseStart) / RETRACT_DUR);
+      const eased = 1 - Math.pow(p, 2.4);
+      st.ext = Math.max(0, st.extFrom * eased);
+      if (p >= 1 || st.ext <= 0.005) {
+        st.phase = 'idle';
+        st.ext = 0;
+        continue;
+      }
+    }
+
+    let dx = st.hasCursor ? st.curX - cr.left - ox : 0;
+    let dy = st.hasCursor ? st.curY - cr.top - oy : 88;
+    let dist = Math.hypot(dx, dy);
+    if (dist < 10) {
+      dx = 0;
+      dy = 88;
+      dist = 88;
+    } else if (dist > MAX_REACH) {
+      const k = MAX_REACH / dist;
+      dx *= k;
+      dy *= k;
+      dist = MAX_REACH;
+    }
+
+    const baseAngle = Math.atan2(dy, dx);
+    const cosBase = Math.cos(baseAngle);
+    const sinBase = Math.sin(baseAngle);
+    const basePerpX = -sinBase;
+    const basePerpY = cosBase;
+    const isStill = now - st.lastMoveAt > 140;
+    const cx = ox + dx;
+    const cy = oy + dy;
+    const crownSpin = clock * 0.85;
+    const extClamped = Math.min(1, st.ext);
+
+    scratchRibbons.length = 0;
+    scratchSubTendrils.length = 0;
+    scratchDripBridges.length = 0;
+
+    for (let ti = 0; ti < RIG.length; ti++) {
+      const r = RIG[ti];
+      const chain = st.chains[ti];
+      const rootAngle = baseAngle + r.fan + Math.sin(crownSpin + ti * 1.25) * 0.36;
+      const rootR = 13.5 * Math.min(1.08, st.ext);
+      const rx = ox + Math.cos(rootAngle) * rootR;
+      const ry = oy + Math.sin(rootAngle) * rootR;
+
+      chain[0].x = rx;
+      chain[0].y = ry;
+
+      const strikeWave = Math.sin(clock * (r.freq * 1.45) + r.phase);
+      const lunge = 0.84 + 0.22 * (strikeWave > 0 ? Math.pow(strikeWave, 0.7) : strikeWave * 0.45);
+      const twistAngs = [clock * 2.2 + r.phase];
+
+      const orbitSpeed = r.bowSide * (1.55 + (ti % 2) * 0.45);
+      const orbitAng = baseAngle + r.wrap + clock * orbitSpeed;
+      const orbitR = (isStill ? 16 : 9) * (0.65 + 0.35 * Math.cos(clock * 1.7 + r.phase));
+      const strikeSnap = Math.pow(Math.max(0, Math.sin(clock * 1.85 + r.phase * 1.9)), 4);
+      const targetTipX = cx + Math.cos(orbitAng) * orbitR * (1 - strikeSnap * 0.72);
+      const targetTipY = cy + Math.sin(orbitAng) * orbitR * (1 - strikeSnap * 0.72);
+
+      const spineDist = Math.hypot(targetTipX - rx, targetTipY - ry) || 1;
+      const coilRBase = Math.min(36, 12 + spineDist * 0.22) * r.bowSide;
+      const spinDir = ti % 2 === 0 ? 1 : -1;
+      const twistBase = Math.PI * 2.4 * spinDir;
+      const twistTime = clock * (r.freq * 2.55);
+      const envPulse = 0.75 + 0.25 * Math.sin(clock * 1.4 + ti);
+      const curlBase = r.curl * 18 * Math.sin(clock * r.freq * 1.2 + r.phase);
+
+      for (let s = 1; s < SEGS; s++) {
+        const u = s / (SEGS - 1);
+        const iu = 1 - u;
+
+        const twistAng = u * twistBase - twistTime + r.phase;
+        twistAngs.push(twistAng);
+
+        const twistEnv = Math.sin(u * Math.PI) * envPulse;
+        const helixSide = Math.sin(twistAng) * coilRBase * twistEnv * extClamped;
+        const helixPush = Math.cos(twistAng) * (coilRBase * 0.38) * twistEnv * extClamped;
+
+        const sx = rx * iu + targetTipX * u;
+        const sy = ry * iu + targetTipY * u;
+        const tipCurl = Math.pow(u, 2.4) * curlBase;
+
+        let tx = rx + (sx - rx) * st.ext * lunge + basePerpX * (helixSide + tipCurl) + cosBase * helixPush;
+        let ty = ry + (sy - ry) * st.ext * lunge + basePerpY * (helixSide + tipCurl) + sinBase * helixPush;
+
+        if (st.phase === 'retract') {
+          tx = rx + (tx - rx) * st.ext;
+          ty = ry + (ty - ry) * st.ext;
         }
 
-        st.mx += (st.mtx - st.mx) * 0.22;
-        st.my += (st.mty - st.my) * 0.22;
-        const magMoving = Math.abs(st.mtx - st.mx) > 0.04 || Math.abs(st.mty - st.my) > 0.04;
-        if (!magMoving) { st.mx = st.mtx; st.my = st.mty; }
-        st.el.style.transform = `translate3d(${st.mx.toFixed(2)}px, ${st.my.toFixed(2)}px, 0)`;
+        const node = chain[s];
+        const k = r.lag * (1.28 - u * 0.22);
+        const whipFollowX = (chain[s - 1].x - node.x) * 0.04;
+        const whipFollowY = (chain[s - 1].y - node.y) * 0.04;
+        node.vx = (node.vx + (tx - node.x) * k + whipFollowX) * (r.damp * 0.97);
+        node.vy = (node.vy + (ty - node.y) * k + whipFollowY) * (r.damp * 0.97);
+        node.x += node.vx;
+        node.y += node.vy;
+      }
 
-        if (st.phase === 'idle') {
-          if (magMoving || st.hovered) anyActive = true;
-          continue;
-        }
-        anyActive = true;
+      const ribbon = buildRibbon(chain, r.baseW, st.ext, twistAngs, clock, r.phase);
+      ribbon.zOrder = Math.cos(clock * (r.bowSide * 1.2) + r.phase);
+      scratchRibbons.push(ribbon);
+      drawOrder[ti] = ti;
 
-        const o = { x: baseO.x + st.mx, y: baseO.y + st.my };
+      if (st.ext > 0.45 && st.phase !== 'retract') {
+        const bIdx = 4 + (ti % 3);
+        const bNode = chain[bIdx];
+        const bPrev = chain[bIdx - 1];
+        const bTanX = bNode.x - bPrev.x;
+        const bTanY = bNode.y - bPrev.y;
+        const bInv = 1 / (Math.hypot(bTanX, bTanY) || 1);
+        const bAng = Math.atan2(bTanY * bInv, bTanX * bInv) + r.bowSide * (0.85 + 0.48 * Math.sin(clock * 2.6 + r.phase));
+        const bLen = (11 + 8 * (0.5 + 0.5 * Math.sin(clock * 2.1 + ti * 1.6))) * Math.min(1, (st.ext - 0.45) / 0.55);
+        const c1x = bNode.x + Math.cos(bAng) * (bLen * 0.55);
+        const c1y = bNode.y + Math.sin(bAng) * (bLen * 0.55);
+        const endA = bAng + r.bowSide * (0.65 * Math.cos(clock * 2.8 + r.phase) + 0.4);
+        scratchSubTendrils.push({
+          x0: bNode.x,
+          y0: bNode.y,
+          cx: c1x,
+          cy: c1y,
+          x1: c1x + Math.cos(endA) * (bLen * 0.55),
+          y1: c1y + Math.sin(endA) * (bLen * 0.55),
+          w: 2.3 * extClamped,
+        });
+      }
 
-        // Phase progression: slow heavy burst with slight overshoot -> steady attack -> 0.58s smooth retract
-        if (st.phase === 'burst') {
-          const p = Math.min(1, (now - st.phaseStart) / BURST_DUR);
-          st.ext = st.extFrom + (1 - st.extFrom) * easeOutBack(p);
-          if (p >= 1) {
-            st.phase = 'active';
-            st.ext = 1;
-          }
-        } else if (st.phase === 'active') {
-          st.ext += (1 - st.ext) * 0.16;
-        } else if (st.phase === 'retract') {
-          const p = Math.min(1, (now - st.phaseStart) / RETRACT_DUR);
-          const eased = 1 - Math.pow(p, 2.4);
-          st.ext = Math.max(0, st.extFrom * eased);
-          if (p >= 1 || st.ext <= 0.005) {
-            st.phase = 'idle';
-            st.ext = 0;
-            continue;
-          }
-        }
+      if (r.drip && st.ext > 0.55) {
+        const pLast = chain[SEGS - 1];
+        const pPrev = chain[SEGS - 2];
+        const tdx = pLast.x - pPrev.x;
+        const tdy = pLast.y - pPrev.y;
+        const tinv = 1 / (Math.hypot(tdx, tdy) || 1);
+        const ux = tdx * tinv;
+        const uy = tdy * tinv;
+        const pulse = 0.5 + 0.5 * Math.sin(clock * 1.6 + r.phase);
+        const stretch = (3.5 + pulse * 6.5) * Math.min(1, (st.ext - 0.55) / 0.45);
+        scratchDripBridges.push({
+          x0: pLast.x,
+          y0: pLast.y,
+          x1: pLast.x + ux * stretch,
+          y1: pLast.y + uy * stretch,
+          ux,
+          uy,
+          r: 1.45 + pulse * 1.15,
+        });
+      }
+    }
 
-        // Convert cursor into canvas coordinates, clamped strictly to MAX_REACH (220px)
-        let dx = st.hasCursor ? st.curX - cr.left - o.x : 0;
-        let dy = st.hasCursor ? st.curY - cr.top - o.y : 88;
-        let dist = Math.hypot(dx, dy);
-        if (dist < 10) {
-          dx = 0;
-          dy = 88;
-          dist = 88;
-        }
-        if (dist > MAX_REACH) {
-          const k = MAX_REACH / dist;
-          dx *= k;
-          dy *= k;
-          dist = MAX_REACH;
-        }
+    const blobR = 17.5 * Math.min(1.12, st.ext);
+    ctx.beginPath();
+    ctx.arc(ox, oy, blobR, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
 
-        const baseAngle = Math.atan2(dy, dx);
-        const isStill = now - st.lastMoveAt > 140;
-        const twitchBoost = isStill ? 1.55 : 0.7;
+    ctx.fillStyle = '#030305';
+    ctx.beginPath();
+    const cPts = 18;
+    for (let k = 0; k <= cPts; k++) {
+      const a = (k / cPts) * Math.PI * 2;
+      const wob = 1 + 0.09 * Math.sin(a * 3 + clock * 1.4) + 0.05 * Math.cos(a * 5 - clock * 1.1);
+      const px = ox + Math.cos(a) * blobR * wob;
+      const py = oy + Math.sin(a) * blobR * wob;
+      if (k === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
 
-        // Compute living ROTATING, TWISTING, STRIKING spring-linked chains for all 5 tentacles
-        const rootPts = [];
-        const ribbons = [];
-        const subTendrils = [];
-        const dripBridges = [];
-        const cx = o.x + dx;
-        const cy = o.y + dy;
-        const basePerpX = -Math.sin(baseAngle);
-        const basePerpY = Math.cos(baseAngle);
-        // Whole symbiote crown churns & rotates continuously around the icon while hunting!
-        const crownSpin = clock * 0.85;
+    for (let ti = 0; ti < scratchRibbons.length - 1; ti++) {
+      const aRight = scratchRibbons[ti].right[2];
+      const bLeft = scratchRibbons[ti + 1].left[2];
+      const midA = Math.atan2((aRight.y + bLeft.y) * 0.5 - oy, (aRight.x + bLeft.x) * 0.5 - ox);
+      const ctrlX = ox + Math.cos(midA) * (blobR * 0.92);
+      const ctrlY = oy + Math.sin(midA) * (blobR * 0.92);
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(aRight.x, aRight.y);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, bLeft.x, bLeft.y);
+      ctx.closePath();
+      ctx.fill();
+    }
 
-        for (let ti = 0; ti < RIG.length; ti++) {
-          const r = RIG[ti];
-          const chain = st.chains[ti];
-          const rootAngle = baseAngle + r.fan + Math.sin(crownSpin + ti * 1.25) * 0.36;
-          const rootR = 13.5 * Math.min(1.08, st.ext);
-          const rx = o.x + Math.cos(rootAngle) * rootR;
-          const ry = o.y + Math.sin(rootAngle) * rootR;
-          rootPts.push({ x: rx, y: ry, angle: rootAngle });
+    drawOrder.sort((a, b) => scratchRibbons[a].zOrder - scratchRibbons[b].zOrder);
 
-          // Anchor root directly on rotating liquid collar
-          chain[0].x = rx;
-          chain[0].y = ry;
+    const hiAlpha = Math.min(1, st.ext * 0.95);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.lineWidth = 0.95;
 
-          // Staggered coil-back → sudden aggressive lunge cycle toward cursor
-          const strikeWave = Math.sin(clock * (r.freq * 1.45) + r.phase);
-          const lunge = 0.84 + 0.22 * (strikeWave > 0 ? Math.pow(strikeWave, 0.7) : strikeWave * 0.45);
-          const twistAngs = [clock * 2.2 + r.phase];
+    for (let ti = 0; ti < drawOrder.length; ti++) {
+      const rb = scratchRibbons[drawOrder[ti]];
 
-          // Revolving vortex tip circling & snapping aggressively onto the cursor from every side
-          const orbitSpeed = r.bowSide * (1.55 + (ti % 2) * 0.45);
-          const orbitAng = baseAngle + r.wrap + clock * orbitSpeed;
-          const orbitR = (isStill ? 16 : 9) * (0.65 + 0.35 * Math.cos(clock * 1.7 + r.phase));
-          const strikeSnap = Math.pow(Math.max(0, Math.sin(clock * 1.85 + r.phase * 1.9)), 4);
-          const targetTipX = cx + Math.cos(orbitAng) * orbitR * (1 - strikeSnap * 0.72);
-          const targetTipY = cy + Math.sin(orbitAng) * orbitR * (1 - strikeSnap * 0.72);
+      ctx.beginPath();
+      traceSmoothSideOpt(rb.left, true, false);
+      traceSmoothSideOpt(rb.right, false, true);
+      ctx.closePath();
+      ctx.fill();
 
-          // Spiral bow rotates smoothly around the strike axis like 5 twisted arms turning in 3D
-          const spineDist = Math.hypot(targetTipX - rx, targetTipY - ry) || 1;
-          const coilRBase = Math.min(36, 12 + spineDist * 0.22) * r.bowSide;
-
-          for (let s = 1; s < SEGS; s++) {
-            const u = s / (SEGS - 1);
-            const iu = 1 - u;
-
-            // 3D helix rotation angle along the tentacle (rotates + twists in time!)
-            const spinDir = ti % 2 === 0 ? 1 : -1;
-            const twistAng = u * Math.PI * 2.4 * spinDir - clock * (r.freq * 2.55) + r.phase;
-            twistAngs.push(twistAng);
-
-            // Envelope: locked root -> wide churning twisted mid-body -> sharp striking tip
-            const twistEnv = Math.sin(u * Math.PI) * (0.75 + 0.25 * Math.sin(clock * 1.4 + ti));
-            const helixSide = Math.sin(twistAng) * coilRBase * twistEnv * Math.min(1, st.ext);
-            const helixPush = Math.cos(twistAng) * (coilRBase * 0.38) * twistEnv * Math.min(1, st.ext);
-
-            // Curved base spine interpolating from rotating root straight to attacking tip
-            const sx = rx * iu + targetTipX * u;
-            const sy = ry * iu + targetTipY * u;
-
-            // Predatory curling whip hook at the tip
-            const tipCurl = Math.pow(u, 2.4) * (r.curl * 18 * Math.sin(clock * r.freq * 1.2 + r.phase));
-
-            let tx = rx + (sx - rx) * st.ext * lunge + basePerpX * (helixSide + tipCurl) + Math.cos(baseAngle) * helixPush;
-            let ty = ry + (sy - ry) * st.ext * lunge + basePerpY * (helixSide + tipCurl) + Math.sin(baseAngle) * helixPush;
-
-            if (st.phase === 'retract') {
-              tx = rx + (tx - rx) * st.ext;
-              ty = ry + (ty - ry) * st.ext;
-            }
-
-            // Spring-linked muscle follow so rotational twists ripple down every segment
-            const node = chain[s];
-            const k = r.lag * (1.28 - u * 0.22);
-            const whipFollowX = (chain[s - 1].x - node.x) * 0.04;
-            const whipFollowY = (chain[s - 1].y - node.y) * 0.04;
-            node.vx = (node.vx + (tx - node.x) * k + whipFollowX) * (r.damp * 0.97);
-            node.vy = (node.vy + (ty - node.y) * k + whipFollowY) * (r.damp * 0.97);
-            node.x += node.vx;
-            node.y += node.vy;
-          }
-
-          ribbons.push({
-            ...buildRibbon(chain, r.baseW, st.ext, twistAngs, clock, r.phase),
-            zOrder: Math.cos(clock * (r.bowSide * 1.2) + r.phase) // live over/under weave depth!
-          });
-
-          // Tiny flicking sub-tendril branching off the twisting mid-body
-          if (st.ext > 0.45 && st.phase !== 'retract') {
-            const bIdx = 4 + (ti % 3);
-            const bNode = chain[bIdx];
-            const bPrev = chain[bIdx - 1];
-            const bTanX = bNode.x - bPrev.x;
-            const bTanY = bNode.y - bPrev.y;
-            const bInv = 1 / (Math.hypot(bTanX, bTanY) || 1);
-            const bAng = Math.atan2(bTanY * bInv, bTanX * bInv) + r.bowSide * (0.85 + 0.48 * Math.sin(clock * 2.6 + r.phase));
-            const bLen = (11 + 8 * (0.5 + 0.5 * Math.sin(clock * 2.1 + ti * 1.6))) * Math.min(1, (st.ext - 0.45) / 0.55);
-            const c1x = bNode.x + Math.cos(bAng) * (bLen * 0.55);
-            const c1y = bNode.y + Math.sin(bAng) * (bLen * 0.55);
-            const endA = bAng + r.bowSide * (0.65 * Math.cos(clock * 2.8 + r.phase) + 0.4);
-            subTendrils.push({
-              x0: bNode.x, y0: bNode.y,
-              cx: c1x, cy: c1y,
-              x1: c1x + Math.cos(endA) * (bLen * 0.55),
-              y1: c1y + Math.sin(endA) * (bLen * 0.55),
-              w: 2.3 * Math.min(1, st.ext)
-            });
-          }
-
-          // Connected stretching tip droplet (always fused by a liquid neck bridge — NO floating dots!)
-          if (r.drip && st.ext > 0.55) {
-            const pLast = chain[SEGS - 1];
-            const pPrev = chain[SEGS - 2];
-            const tdx = pLast.x - pPrev.x;
-            const tdy = pLast.y - pPrev.y;
-            const tinv = 1 / (Math.hypot(tdx, tdy) || 1);
-            const ux = tdx * tinv;
-            const uy = tdy * tinv;
-            const pulse = 0.5 + 0.5 * Math.sin(clock * 1.6 + r.phase);
-            const stretch = (3.5 + pulse * 6.5) * Math.min(1, (st.ext - 0.55) / 0.45);
-            dripBridges.push({
-              x0: pLast.x,
-              y0: pLast.y,
-              x1: pLast.x + ux * stretch,
-              y1: pLast.y + uy * stretch,
-              ux,
-              uy,
-              r: 1.45 + pulse * 1.15
-            });
-          }
-        }
-
-        // 1. Subtle thin rim behind the liquid collar so black goo reads distinctly over #0E0E10 navbar
-        const blobR = 17.5 * Math.min(1.12, st.ext);
-        ctx.save();
+      if (rb.hiSegs.length > 0) {
+        ctx.globalAlpha = hiAlpha;
         ctx.beginPath();
-        ctx.arc(o.x, o.y, blobR, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-        ctx.lineWidth = 1.0;
+        for (let hiIdx = 0; hiIdx < rb.hiSegs.length; hiIdx++) {
+          traceSmoothSideOpt(rb.hiSegs[hiIdx], true, false);
+        }
         ctx.stroke();
-
-        // 2. Unified glossy pure-black Venom silhouette: liquid collar + gooey webbing + 5 tentacles + connected droplets
-        ctx.fillStyle = '#030305';
-
-        // Collar blob
-        ctx.beginPath();
-        const cPts = 18;
-        for (let k = 0; k <= cPts; k++) {
-          const a = (k / cPts) * Math.PI * 2;
-          const wob = 1 + 0.09 * Math.sin(a * 3 + clock * 1.4) + 0.05 * Math.cos(a * 5 - clock * 1.1);
-          const px = o.x + Math.cos(a) * blobR * wob;
-          const py = o.y + Math.sin(a) * blobR * wob;
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        // Gooey webbing fillets stretching organically between adjacent tentacle bases
-        for (let ti = 0; ti < ribbons.length - 1; ti++) {
-          const aRight = ribbons[ti].right[2];
-          const bLeft = ribbons[ti + 1].left[2];
-          const midA = Math.atan2((aRight.y + bLeft.y) * 0.5 - o.y, (aRight.x + bLeft.x) * 0.5 - o.x);
-          const ctrlX = o.x + Math.cos(midA) * (blobR * 0.92);
-          const ctrlY = o.y + Math.sin(midA) * (blobR * 0.92);
-          ctx.beginPath();
-          ctx.moveTo(o.x, o.y);
-          ctx.lineTo(aRight.x, aRight.y);
-          ctx.quadraticCurveTo(ctrlX, ctrlY, bLeft.x, bLeft.y);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Draw all 5 twisted tentacles + their rolling white highlight in live zOrder
-        // so foreground arms cleanly cross OVER background arms and occlude their highlight!
-        const drawOrder = ribbons.slice().sort((a, b) => a.zOrder - b.zOrder);
-        for (let ti = 0; ti < drawOrder.length; ti++) {
-          const rb = drawOrder[ti];
-          ctx.fillStyle = '#030305';
-          ctx.beginPath();
-          traceSmoothSide(rb.left, true);
-          const rRev = rb.right.slice().reverse();
-          traceSmoothSide(rRev, false);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-          ctx.lineWidth = 0.95;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.globalAlpha = Math.min(1, st.ext * 0.95);
-          for (let hiIdx = 0; hiIdx < rb.hiSegs.length; hiIdx++) {
-            ctx.beginPath();
-            traceSmoothSide(rb.hiSegs[hiIdx], true);
-            ctx.stroke();
-          }
-          ctx.globalAlpha = 1;
-        }
-        ctx.fillStyle = '#030305';
-
-        // Small flicking sub-tendril filaments branching off moving mid-muscles
-        for (let si = 0; si < subTendrils.length; si++) {
-          const sb = subTendrils[si];
-          const sdx = sb.x1 - sb.x0;
-          const sdy = sb.y1 - sb.y0;
-          const sinv = 1 / (Math.hypot(sdx, sdy) || 1);
-          const snx = -sdy * sinv * (sb.w * 0.5);
-          const sny = sdx * sinv * (sb.w * 0.5);
-          ctx.beginPath();
-          ctx.moveTo(sb.x0 + snx, sb.y0 + sny);
-          ctx.quadraticCurveTo(sb.cx + snx * 0.45, sb.cy + sny * 0.45, sb.x1, sb.y1);
-          ctx.quadraticCurveTo(sb.cx - snx * 0.45, sb.cy - sny * 0.45, sb.x0 - snx, sb.y0 - sny);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Connected stretching tip droplets (always fused by a thin hourglass neck — zero loose dots)
-        for (let di = 0; di < dripBridges.length; di++) {
-          const db = dripBridges[di];
-          const nx = -db.uy;
-          const ny = db.ux;
-          const neckX = (db.x0 + db.x1) * 0.5;
-          const neckY = (db.y0 + db.y1) * 0.5;
-          ctx.beginPath();
-          ctx.moveTo(db.x0 + nx * 0.75, db.y0 + ny * 0.75);
-          ctx.quadraticCurveTo(neckX + nx * 0.28, neckY + ny * 0.28, db.x1 + nx * db.r, db.y1 + ny * db.r);
-          ctx.arc(db.x1, db.y1, db.r, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
-          ctx.quadraticCurveTo(neckX - nx * 0.28, neckY - ny * 0.28, db.x0 - nx * 0.75, db.y0 - ny * 0.75);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
+        ctx.globalAlpha = 1;
       }
+    }
 
-      if (anyActive) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
+    for (let si = 0; si < scratchSubTendrils.length; si++) {
+      const sb = scratchSubTendrils[si];
+      const sdx = sb.x1 - sb.x0;
+      const sdy = sb.y1 - sb.y0;
+      const sinv = 1 / (Math.hypot(sdx, sdy) || 1);
+      const snx = -sdy * sinv * (sb.w * 0.5);
+      const sny = sdx * sinv * (sb.w * 0.5);
+      ctx.beginPath();
+      ctx.moveTo(sb.x0 + snx, sb.y0 + sny);
+      ctx.quadraticCurveTo(sb.cx + snx * 0.45, sb.cy + sny * 0.45, sb.x1, sb.y1);
+      ctx.quadraticCurveTo(sb.cx - snx * 0.45, sb.cy - sny * 0.45, sb.x0 - snx, sb.y0 - sny);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    for (let di = 0; di < scratchDripBridges.length; di++) {
+      const db = scratchDripBridges[di];
+      const nx = -db.uy;
+      const ny = db.ux;
+      const neckX = (db.x0 + db.x1) * 0.5;
+      const neckY = (db.y0 + db.y1) * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(db.x0 + nx * 0.75, db.y0 + ny * 0.75);
+      ctx.quadraticCurveTo(neckX + nx * 0.28, neckY + ny * 0.28, db.x1 + nx * db.r, db.y1 + ny * db.r);
+      ctx.arc(db.x1, db.y1, db.r, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+      ctx.quadraticCurveTo(neckX - nx * 0.28, neckY - ny * 0.28, db.x0 - nx * 0.75, db.y0 - ny * 0.75);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  if (anyActive && !isTabHidden) {
+    rafId = requestAnimationFrame(tick);
+  }
+};
 
     const wake = () => {
       if (!rafId) rafId = requestAnimationFrame(tick);
