@@ -593,8 +593,8 @@
     }
 
     // Start the white Venom symbiote wipe IMMEDIATELY on load at a smooth, deliberate pace
-    const countDurationSec = 1.25;
-    const wipeDurationSec = 4.10;
+    const countDurationSec = 1.5;
+    const wipeDurationSec = 3.4;
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     // Smooth organic liquid acceleration out of the top-right corner, gliding cleanly off bottom-left
     const easeVenomCrawl = (r) => {
