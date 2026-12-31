@@ -322,15 +322,27 @@
     let lastBarPct = '00';
     let lastBarRatio = 0;
 
+    // Layout is measured once per capture, not on every frame
+    const layoutCache = new Map();
+    const measure = (el) => {
+      let m = layoutCache.get(el);
+      if (!m) {
+        const s = window.getComputedStyle(el);
+        const { textTransform, fontWeight, fontSize, fontFamily, color, letterSpacing, textAlign } = s;
+        m = { r: el.getBoundingClientRect(), cs: { textTransform, fontWeight, fontSize, fontFamily, color, letterSpacing, textAlign } };
+        layoutCache.set(el, m);
+      }
+      return m;
+    };
+
     // Shared helper to paint the readout + straight-line needle bar at any progress (0..1)
     const paintBarAndReadout = (ctx, offsetX, offsetY, barRatio, pctText) => {
       const statusEl = preloaderEl.querySelector('.preloader-status');
       const trackEl = preloaderEl.querySelector('.preloader-track');
       const drawLocalText = (el, text, alignRight = false) => {
         if (!el || !text) return;
-        const r = el.getBoundingClientRect();
+        const { r, cs } = measure(el);
         if (r.width === 0 || r.height === 0) return;
-        const cs = window.getComputedStyle(el);
         const finalStr = cs.textTransform === 'uppercase' ? text.toUpperCase() : text;
         ctx.save();
         ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -354,7 +366,7 @@
       drawLocalText(preloaderCounterEl, pctText, true);
 
       if (trackEl) {
-        const tr = trackEl.getBoundingClientRect();
+        const tr = measure(trackEl).r;
         const tx = tr.left - offsetX;
         const ty = tr.top - offsetY;
         const clamped = Math.max(0, Math.min(1, barRatio));
@@ -377,7 +389,7 @@
         ctx.restore();
       }
       preloaderEl.querySelectorAll('.preloader-ticks span').forEach((el) => {
-        const r = el.getBoundingClientRect();
+        const { r } = measure(el);
         if (r.width > 0 && r.height > 0) {
           ctx.fillStyle = 'rgba(255,255,255,0.28)';
           ctx.fillRect(r.left - offsetX, r.top - offsetY, r.width, r.height);
@@ -387,6 +399,7 @@
 
     // Snapshot the live preloader chrome (black bg + crisp white typography + bar) into GPU texture
     const capturePreloaderScene = (pctText = '100', barRatio = 1) => {
+      layoutCache.clear();
       lastBarPct = pctText;
       lastBarRatio = barRatio;
       const dpr = texDpr;
