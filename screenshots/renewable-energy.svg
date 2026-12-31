@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+    <pattern id="coord" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#0B192C"/>
+  <rect width="1280" height="720" fill="url(#coord)"/>
+
+  <g stroke="rgba(96,165,250,0.28)" stroke-width="1">
+    <path d="M-40 420 C 120 260, 290 120, 520 140 C 740 160, 860 320, 820 490 C 780 650, 540 740, 320 690 C 140 650, -80 560, -40 420 Z" fill="#102542"/>
+    <path d="M60 410 C 180 280, 320 175, 505 190 C 685 205, 765 340, 735 470 C 700 605, 515 660, 340 620 C 190 585, 10 515, 60 410 Z" fill="#153257"/>
+    <path d="M165 405 C 245 305, 355 225, 495 238 C 625 250, 680 350, 655 445 C 628 548, 495 590, 370 560 C 260 532, 120 478, 165 405 Z" fill="#1B4170"/>
+    <path d="M268 398 C 318 332, 392 278, 488 286 C 578 295, 612 365, 594 426 C 574 494, 482 522, 398 502 C 325 484, 240 448, 268 398 Z" fill="#23558F"/>
+    <path d="M352 396 C 382 356, 428 326, 486 332 C 538 338, 558 378, 546 414 C 534 452, 482 468, 434 456 C 392 446, 336 426, 352 396 Z" fill="#2D6CB5" stroke="#60A5FA"/>
+  </g>
+
+  <g stroke="rgba(251,146,60,0.35)" stroke-width="1">
+    <path d="M760 150 C 880 70, 1060 95, 1140 205 C 1220 315, 1190 450, 1050 470 C 900 490, 740 390, 720 270 C 705 210, 720 175, 760 150 Z" fill="rgba(234,88,12,0.12)"/>
+    <path d="M845 190 C 920 135, 1035 155, 1085 228 C 1135 300, 1110 385, 1020 398 C 928 412, 825 345, 815 268 C 810 230, 822 206, 845 190 Z" fill="rgba(234,88,12,0.2)"/>
+  </g>
+
+  <rect x="0" y="0" width="1280" height="84" fill="#0B192C" opacity="0.88"/>
+  <text x="56" y="64" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#93C5FD"></text>
+  <text x="1224" y="64" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#93C5FD">AI · GEOSPATIAL HEATMAP</text>
+  <line x1="56" y1="84" x2="1224" y2="84" stroke="rgba(255,255,255,0.12)"/>
+
+  <g transform="translate(464, 396)">
+    <line x1="-110" y1="0" x2="110" y2="0" stroke="#60A5FA" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="0" y1="-110" x2="0" y2="110" stroke="#60A5FA" stroke-width="1" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#93C5FD" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="7" fill="#EA580C"/>
+    <rect x="18" y="-42" width="124" height="24" rx="4" fill="#FFFFFF"/>
+    <text x="80" y="-26" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#0B192C">PRIMARY SITE</text>
+  </g>
+
+  <g transform="translate(970, 274)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#FB923C" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4.5" fill="#EA580C"/>
+  </g>
+
+  <g filter="url(#sh)">
+    <rect x="826" y="346" width="356" height="248" rx="12" fill="#FFFFFF"/>
+  </g>
+  <text x="858" y="386" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#0B192C">SUITABILITY ANALYSIS</text>
+  <line x1="858" y1="402" x2="1150" y2="402" stroke="#E2E8F0"/>
+  <g transform="translate(858, 424)" font-family="IBM Plex Mono, monospace" font-size="10" fill="#475569">
+    <text x="0" y="10">OPENWEATHER</text>
+    <rect x="116" y="2" width="176" height="8" rx="2" fill="#E2E8F0"/>
+    <rect x="116" y="2" width="144" height="8" rx="2" fill="#1D4ED8"/>
+    <text x="0" y="42">STADIA MAPS</text>
+    <rect x="116" y="34" width="176" height="8" rx="2" fill="#E2E8F0"/>
+    <rect x="116" y="34" width="128" height="8" rx="2" fill="#0B192C"/>
+    <text x="0" y="74">GEMINI AI</text>
+    <rect x="116" y="66" width="176" height="8" rx="2" fill="#E2E8F0"/>
+    <rect x="116" y="66" width="156" height="8" rx="2" fill="#EA580C"/>
+  </g>
+  <line x1="858" y1="532" x2="1150" y2="532" stroke="#E2E8F0"/>
+  <text x="858" y="558" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">LOW</text>
+  <rect x="892" y="548" width="44" height="10" fill="#DBEAFE"/>
+  <rect x="936" y="548" width="44" height="10" fill="#93C5FD"/>
+  <rect x="980" y="548" width="44" height="10" fill="#3B82F6"/>
+  <rect x="1024" y="548" width="44" height="10" fill="#1D4ED8"/>
+  <rect x="1068" y="548" width="44" height="10" fill="#0B192C"/>
+  <text x="1120" y="558" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#0B192C">HIGH</text>
+
+  <rect x="0" y="678" width="1280" height="42" fill="#0B192C" opacity="0.9"/>
+  <line x1="56" y1="678" x2="1224" y2="678" stroke="rgba(255,255,255,0.12)"/>
+  <text x="56" y="698" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#BFDBFE">RENEWABLE ENERGY SITE SELECTION TOOL</text>
+  <text x="1224" y="698" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#BFDBFE">GEMINI · OPENWEATHER · STADIA · FIREBASE</text>
+</svg>

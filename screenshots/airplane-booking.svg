@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="sh" x="-12%" y="-12%" width="124%" height="135%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.09"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect width="1280" height="720" fill="url(#grid)" opacity="0.65"/>
+
+  <text x="56" y="64" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#475569"></text>
+  <text x="1224" y="64" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#2563EB">FULL-STACK · AUG 2025</text>
+  <line x1="56" y1="84" x2="1224" y2="84" stroke="#CBD5E1"/>
+
+  <g filter="url(#sh)">
+    <rect x="116" y="166" width="664" height="398" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <path d="M116 180a14 14 0 0 1 14-14h636a14 14 0 0 1 14 14v40H116z" fill="#111111"/>
+  </g>
+  <text x="152" y="198" font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="2" fill="#FFFFFF">E-TICKET · BOARDING PASS</text>
+  <text x="744" y="198" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#60A5FA">SQL CONFIRMED</text>
+
+  <text x="152" y="294" font-family="Manrope, Inter, sans-serif" font-size="52" font-weight="700" letter-spacing="-2" fill="#0F172A">DEP</text>
+  <text x="152" y="320" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.2" fill="#64748B">DEPARTURE</text>
+  <text x="744" y="294" text-anchor="end" font-family="Manrope, Inter, sans-serif" font-size="52" font-weight="700" letter-spacing="-2" fill="#0F172A">ARR</text>
+  <text x="744" y="320" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.2" fill="#64748B">ARRIVAL</text>
+
+  <path d="M294 278 Q 448 202 602 278" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 6"/>
+  <circle cx="294" cy="278" r="5" fill="#EA580C"/>
+  <circle cx="602" cy="278" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+  <polygon points="458,239 440,231 444,239 440,247" fill="#2563EB"/>
+
+  <line x1="116" y1="364" x2="780" y2="364" stroke="#CBD5E1" stroke-dasharray="6 6"/>
+
+  <g transform="translate(152, 400)" font-family="IBM Plex Mono, monospace">
+    <text x="0" y="0" font-size="10" letter-spacing="1.5" fill="#64748B">FLIGHT</text>
+    <text x="0" y="26" font-size="18" font-weight="600" fill="#0F172A">FL-204</text>
+    <text x="160" y="0" font-size="10" letter-spacing="1.5" fill="#64748B">SEAT</text>
+    <text x="160" y="26" font-size="18" font-weight="600" fill="#2563EB">12A</text>
+    <text x="300" y="0" font-size="10" letter-spacing="1.5" fill="#64748B">CLASS</text>
+    <text x="300" y="26" font-size="18" font-weight="600" fill="#0F172A">STD</text>
+    <text x="450" y="0" font-size="10" letter-spacing="1.5" fill="#64748B">FARE CALC</text>
+    <text x="450" y="26" font-size="18" font-weight="600" fill="#EA580C">LIVE</text>
+  </g>
+
+  <g transform="translate(152, 474)" fill="#0F172A">
+    <rect x="0" y="0" width="4" height="50"/><rect x="8" y="0" width="2" height="50"/>
+    <rect x="14" y="0" width="6" height="50"/><rect x="26" y="0" width="2" height="50"/>
+    <rect x="32" y="0" width="4" height="50"/><rect x="42" y="0" width="8" height="50"/>
+    <rect x="54" y="0" width="2" height="50"/><rect x="62" y="0" width="4" height="50"/>
+    <rect x="72" y="0" width="2" height="50"/><rect x="78" y="0" width="6" height="50"/>
+    <rect x="90" y="0" width="4" height="50"/><rect x="100" y="0" width="2" height="50"/>
+    <rect x="106" y="0" width="8" height="50"/><rect x="120" y="0" width="2" height="50"/>
+    <rect x="128" y="0" width="4" height="50"/><rect x="138" y="0" width="6" height="50"/>
+    <rect x="150" y="0" width="2" height="50"/><rect x="156" y="0" width="4" height="50"/>
+    <rect x="166" y="0" width="8" height="50"/><rect x="180" y="0" width="2" height="50"/>
+    <rect x="188" y="0" width="4" height="50"/><rect x="198" y="0" width="6" height="50"/>
+    <rect x="210" y="0" width="2" height="50"/><rect x="218" y="0" width="4" height="50"/>
+    <rect x="228" y="0" width="8" height="50"/><rect x="242" y="0" width="2" height="50"/>
+    <rect x="250" y="0" width="6" height="50"/><rect x="262" y="0" width="2" height="50"/>
+    <rect x="270" y="0" width="4" height="50"/><rect x="280" y="0" width="8" height="50"/>
+    <rect x="294" y="0" width="2" height="50"/><rect x="302" y="0" width="4" height="50"/>
+    <rect x="312" y="0" width="6" height="50"/>
+  </g>
+  <rect x="598" y="482" width="146" height="34" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="671" y="504" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.2" fill="#1D4ED8">REST API</text>
+
+  <g filter="url(#sh)">
+    <rect x="832" y="138" width="332" height="456" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+  </g>
+  <text x="866" y="182" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#475569">SEAT SELECTION</text>
+  <line x1="866" y1="200" x2="1130" y2="200" stroke="#E2E8F0"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#94A3B8" text-anchor="middle">
+    <text x="886" y="226">A</text><text x="926" y="226">B</text><text x="966" y="226">C</text>
+    <text x="1030" y="226">D</text><text x="1070" y="226">E</text><text x="1110" y="226">F</text>
+  </g>
+  <g transform="translate(868, 240)">
+    <rect x="0" y="0" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="40" y="0" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="80" y="0" width="34" height="32" rx="5" fill="#E2E8F0"/>
+    <rect x="144" y="0" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="184" y="0" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="224" y="0" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="0" y="46" width="34" height="32" rx="5" fill="#2563EB"/><rect x="40" y="46" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="80" y="46" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="144" y="46" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="184" y="46" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="224" y="46" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="0" y="92" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="40" y="92" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="80" y="92" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="144" y="92" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="184" y="92" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="224" y="92" width="34" height="32" rx="5" fill="#E2E8F0"/>
+    <rect x="0" y="138" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="40" y="138" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="80" y="138" width="34" height="32" rx="5" fill="#EA580C"/>
+    <rect x="144" y="138" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="184" y="138" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="224" y="138" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="0" y="184" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="40" y="184" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="80" y="184" width="34" height="32" rx="5" fill="#E2E8F0"/>
+    <rect x="144" y="184" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="184" y="184" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="224" y="184" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <rect x="0" y="230" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="40" y="230" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="80" y="230" width="34" height="32" rx="5" fill="#E2E8F0"/>
+    <rect x="144" y="230" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="184" y="230" width="34" height="32" rx="5" fill="#E2E8F0"/><rect x="224" y="230" width="34" height="32" rx="5" fill="#F8FAFC" stroke="#CBD5E1"/>
+  </g>
+  <line x1="866" y1="530" x2="1130" y2="530" stroke="#E2E8F0"/>
+  <rect x="868" y="548" width="12" height="12" rx="2" fill="#2563EB"/>
+  <text x="888" y="558" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#0F172A">SELECTED</text>
+  <rect x="962" y="548" width="12" height="12" rx="2" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="982" y="558" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">OPEN</text>
+  <rect x="1038" y="548" width="12" height="12" rx="2" fill="#E2E8F0"/>
+  <text x="1058" y="558" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">BOOKED</text>
+
+  <line x1="56" y1="678" x2="1224" y2="678" stroke="#CBD5E1"/>
+  <text x="56" y="698" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#475569">AIRPLANE TICKET BOOKING SYSTEM</text>
+  <text x="1224" y="698" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#2563EB">REACT · EXPRESS · JAVA · SQL</text>
+</svg>

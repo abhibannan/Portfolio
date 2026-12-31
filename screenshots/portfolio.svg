@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="sh" x="-12%" y="-12%" width="124%" height="135%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#111111"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+
+  <text x="56" y="64" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#A3A3A3"></text>
+  <text x="1224" y="64" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#A3A3A3">WEB DEVELOPMENT · DEC 2026</text>
+  <line x1="56" y1="84" x2="1224" y2="84" stroke="#262626"/>
+
+  <rect x="96" y="186" width="380" height="390" rx="14" fill="#1D4ED8" opacity="0.28" stroke="#3B82F6"/>
+  <rect x="804" y="186" width="380" height="390" rx="14" fill="#EA580C" opacity="0.28" stroke="#FB923C"/>
+
+  <g filter="url(#sh)">
+    <rect x="190" y="138" width="900" height="492" rx="12" fill="#FAFAFA"/>
+    <path d="M190 150a12 12 0 0 1 12-12h876a12 12 0 0 1 12 12v32H190z" fill="#000000"/>
+  </g>
+  <text x="228" y="165" font-family="Manrope, Inter, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">AB<tspan fill="#EA580C">.</tspan></text>
+  <g font-family="Inter, sans-serif" font-size="10" fill="#A3A3A3">
+    <text x="780" y="164" fill="#FFFFFF">Home</text>
+    <text x="832" y="164">About</text>
+    <text x="884" y="164">Projects</text>
+    <text x="946" y="164">Skills</text>
+    <text x="996" y="164">Contact</text>
+  </g>
+  <line x1="780" y1="170" x2="808" y2="170" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <text x="228" y="218" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4" fill="#737373">PORTFOLIO · 2026</text>
+  <text x="1052" y="218" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4" fill="#737373">SOFTWARE ENGINEERING</text>
+  <line x1="228" y1="232" x2="1052" y2="232" stroke="#E5E5E5"/>
+
+  <g text-anchor="end">
+    <text x="498" y="392" font-family="Manrope, Inter, sans-serif" font-size="44" font-weight="700" letter-spacing="-2" fill="#171717">Abhilash</text>
+    <text x="498" y="436" font-family="Manrope, Inter, sans-serif" font-size="44" font-weight="700" letter-spacing="-2" fill="#171717">Bannan</text>
+  </g>
+
+  <rect x="536" y="276" width="208" height="278" fill="#EAEAEA"/>
+  <circle cx="640" cy="364" r="34" fill="#D4D4D4"/>
+  <path d="M578 554c6-52 34-80 62-80s56 28 62 80" fill="#D4D4D4"/>
+
+  <text x="782" y="396" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.5" fill="#171717">Software Developer</text>
+  <rect x="782" y="414" width="204" height="6" rx="2" fill="#A3A3A3"/>
+  <rect x="782" y="428" width="142" height="6" rx="2" fill="#C4C4C4"/>
+
+  <line x1="228" y1="588" x2="1052" y2="588" stroke="#E5E5E5"/>
+  <circle cx="232" cy="609" r="3" fill="#171717"/>
+  <text x="244" y="612" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#171717">AVAILABLE FOR OPPORTUNITIES</text>
+  <text x="640" y="612" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#737373">SCROLL ↓</text>
+  <text x="1052" y="612" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.2" fill="#737373">B.TECH CSE · 2028</text>
+
+  <line x1="56" y1="678" x2="1224" y2="678" stroke="#262626"/>
+  <text x="56" y="698" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#A3A3A3">PERSONAL PORTFOLIO WEBSITE</text>
+  <text x="1224" y="698" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5" fill="#FFFFFF">HTML5 · CSS3 · JAVASCRIPT</text>
+</svg>

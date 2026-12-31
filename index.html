@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfolio of Abhilash Bannan — Computer Science undergraduate focused on full-stack development, LLM integration, and application security." />
+  <meta name="author" content="Abhilash Bannan" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#111111" />
+  <meta property="og:title" content="Abhilash Bannan | Portfolio" />
+  <meta property="og:description"
+    content="Computer Science undergraduate building full-stack, mobile, and AI-powered applications." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="portrait.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Abhilash Bannan | Portfolio" />
+  <meta name="twitter:description"
+    content="Computer Science undergraduate building full-stack, mobile, and AI-powered applications." />
+  <meta name="twitter:image" content="portrait.png" />
+  <title>Abhilash Bannan | Portfolio</title>
+  <link rel="apple-touch-icon" href="portrait.png" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=185" />
+  <noscript>
+    <style>
+      .preloader { display: none !important; }
+      html[data-loader] { overflow: auto !important; }
+      .hero-splash { opacity: 0.92 !important; transform: none !important; }
+    </style>
+  </noscript>
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        document.documentElement.setAttribute('data-loader', 'pending');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Straight-Line Needle Preloader + Sculpted 3D White Venom Symbiote Spread -> Hero Name Letter-by-Letter After -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <canvas class="preloader-ink-canvas" id="preloader-ink-canvas" aria-hidden="true"></canvas>
+
+    <div class="preloader-chrome">
+      <div class="preloader-top">
+        <span class="preloader-meta">AB.</span>
+      </div>
+
+      <div class="preloader-center">
+        <div class="preloader-track-wrap">
+          <div class="preloader-name" aria-hidden="true">
+            <span class="loader-word"><span class="loader-char" style="--i:0">A</span><span class="loader-char"
+                style="--i:1">b</span><span class="loader-char" style="--i:2">h</span><span class="loader-char"
+                style="--i:3">i</span><span class="loader-char" style="--i:4">l</span><span class="loader-char"
+                style="--i:5">a</span><span class="loader-char" style="--i:6">s</span><span class="loader-char"
+                style="--i:7">h</span></span><span class="loader-word"><span class="loader-char"
+                style="--i:8">B</span><span class="loader-char" style="--i:9">a</span><span class="loader-char"
+                style="--i:10">n</span><span class="loader-char" style="--i:11">n</span><span class="loader-char"
+                style="--i:12">a</span><span class="loader-char" style="--i:13">n</span></span>
+          </div>
+          <div class="preloader-readout">
+            <span class="preloader-status">Loading</span>
+            <span class="preloader-pct" id="preloader-counter">00</span>
+          </div>
+          <div class="preloader-track">
+            <span class="preloader-track-fill"></span>
+            <span class="preloader-track-needle"></span>
+          </div>
+          <div class="preloader-ticks" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="tp-nav" id="tp-nav">
+    <canvas class="tp-venom-canvas" id="tp-venom-canvas" aria-hidden="true"></canvas>
+    <div class="tp-nav-inner">
+      <a class="tp-brand" href="#top" aria-label="Abhilash Bannan home">AB</a>
+
+      <nav class="tp-links" id="nav-menu" aria-label="Primary navigation">
+        <a class="tp-link tp-link--blue" href="#top">
+          <span>Home</span>
+          <svg class="tp-brush" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2,7.2 C24,5.4 49,8.7 75,6.2 C93,4.8 107,7.5 118,6.4" />
+          </svg>
+        </a>
+        <a class="tp-link tp-link--orange" href="#about">
+          <span>About</span>
+          <svg class="tp-brush" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2,7.8 C22,5.6 46,8.9 72,6.4 C90,4.8 106,7.1 118,6.2" />
+          </svg>
+        </a>
+        <a class="tp-link tp-link--blue" href="#projects">
+          <span>Projects</span>
+          <svg class="tp-brush" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2,6.5 C26,8.7 52,5.2 78,7.9 C96,9.1 108,5.9 118,6.8" />
+          </svg>
+        </a>
+        <a class="tp-link tp-link--orange" href="#experience">
+          <span>Experience</span>
+          <svg class="tp-brush" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2,7.4 C19,5.4 48,8.5 74,6.1 C94,4.9 109,7.6 118,6.4" />
+          </svg>
+        </a>
+        <a class="tp-link tp-link--blue" href="#achievements">
+          <span>Achievements</span>
+          <svg class="tp-brush" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2,6.2 C28,8.9 56,5.5 84,7.4 C99,8.5 110,6.1 118,7.1" />
+          </svg>
+        </a>
+        <a class="tp-link tp-link--orange" href="#contact">
+          <span>Contact</span>
+          <svg class="tp-brush" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2,7.9 C24,5.7 50,8.2 76,5.9 C96,4.7 108,7.2 118,6.3" />
+          </svg>
+        </a>
+
+        <div class="tp-mobile-socials" aria-label="Profiles and resume">
+          <a class="tp-social-link" href="https://github.com/abhibannan" data-profile="github" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+          </a>
+          <a class="tp-social-link" href="https://www.linkedin.com/in/abhilashbannan/" data-profile="linkedin" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3V9Zm7 0h3.84v1.64h.05c.54-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.66 4.8 6.13V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95V21h-4V9Z"/>
+            </svg>
+          </a>
+          <a class="tp-social-link" href="https://leetcode.com/u/abhilashbannan/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+            </svg>
+          </a>
+          <a class="tp-social-link" href="#" data-profile="resume" aria-label="Resume" title="Add your resume PDF in index.html">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </a>
+        </div>
+      </nav>
+
+      <div class="tp-controls">
+        <div class="tp-socials" id="tp-socials" aria-label="Profiles and resume">
+          <a class="tp-social-link tp-magnet" href="#" data-profile="github" aria-label="GitHub" title="Add your GitHub URL in index.html">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+          </a>
+          <a class="tp-social-link tp-magnet" href="#" data-profile="linkedin" aria-label="LinkedIn" title="Add your LinkedIn URL in index.html">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3V9Zm7 0h3.84v1.64h.05c.54-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.66 4.8 6.13V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95V21h-4V9Z"/>
+            </svg>
+          </a>
+          <a class="tp-social-link tp-magnet" href="https://leetcode.com/u/abhilashbannan/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+            </svg>
+          </a>
+          <a class="tp-social-link tp-magnet" href="#" data-profile="resume" aria-label="Resume" title="Add your resume PDF in index.html">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </a>
+        </div>
+
+        <button class="tp-menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="nav-menu">Menu</button>
+      </div>
+    </div>
+
+    <svg class="tp-tear" viewBox="0 0 1440 22" preserveAspectRatio="none" aria-hidden="true">
+      <path class="tp-tear-fill"
+        d="M0,0 L1440,0 L1440,9 L1422,12 L1404,7 L1381,14 L1365,10 L1344,16 L1328,9 L1306,13 L1284,6 L1266,11 L1242,17 L1220,10 L1196,14 L1178,8 L1152,15 L1130,9 L1106,12 L1082,18 L1060,11 L1038,14 L1012,7 L990,13 L966,16 L944,9 L920,15 L898,8 L874,12 L848,18 L826,11 L804,15 L780,7 L756,13 L734,10 L708,16 L686,9 L664,14 L638,6 L614,12 L592,17 L568,10 L544,13 L520,7 L498,15 L476,11 L452,18 L428,9 L404,14 L382,8 L356,13 L332,16 L310,9 L286,15 L264,7 L240,12 L214,17 L192,10 L170,14 L144,6 L120,13 L98,16 L74,9 L50,14 L26,8 L0,12 Z" />
+      <path class="tp-tear-edge"
+        d="M0,12 L26,8 L50,14 L74,9 L98,16 L120,13 L144,6 L170,14 L192,10 L214,17 L240,12 L264,7 L286,15 L310,9 L332,16 L356,13 L382,8 L404,14 L428,9 L452,18 L476,11 L498,15 L520,7 L544,13 L568,10 L592,17 L614,12 L638,6 L664,14 L686,9 L708,16 L734,10 L756,13 L780,7 L804,15 L826,11 L848,18 L874,12 L898,8 L920,15 L944,9 L966,16 L990,13 L1012,7 L1038,14 L1060,11 L1082,18 L1106,12 L1130,9 L1152,15 L1178,8 L1196,14 L1220,10 L1242,17 L1266,11 L1284,6 L1306,13 L1328,9 L1344,16 L1365,10 L1381,14 L1404,7 L1422,12 L1440,9" />
+    </svg>
+  </header>
+
+  <main id="main">
+    <!-- 00 / Hero — Professional Software Engineering Landing Page -->
+    <section class="hero" id="top">
+      <!-- Inline SVG watercolour splashes matching portrait cobalt blue (#2350D8) & orange (#EC6A26) -->
+      <div class="hero-splashes" id="hero-splashes" aria-hidden="true">
+        <svg class="hero-splash-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- Authentic wet-on-wet watercolour: rough displacement + soft bleed + subtle dried pigment rim -->
+            <filter id="wc-bleed" x="-40%" y="-40%" width="180%" height="180%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.014 0.019" numOctaves="4" seed="11" result="macro" />
+              <feDisplacementMap in="SourceGraphic" in2="macro" scale="34" xChannelSelector="R" yChannelSelector="G" result="warped" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.065 0.075" numOctaves="3" seed="23" result="grain" />
+              <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.15" result="granMask" />
+              <feComposite in="warped" in2="granMask" operator="in" result="granulated" />
+              <feGaussianBlur in="granulated" stdDeviation="2.6" result="soft" />
+              <feComposite in="granulated" in2="soft" operator="arithmetic" k1="0" k2="0.72" k3="0.52" k4="0" result="wetEdge" />
+              <feMerge>
+                <feMergeNode in="soft" />
+                <feMergeNode in="wetEdge" />
+              </feMerge>
+            </filter>
+            <!-- High-contrast secondary pigment bloom (adds crisp drying backrun edge) -->
+            <filter id="wc-bloom" x="-35%" y="-35%" width="170%" height="170%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022 0.028" numOctaves="4" seed="37" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d" />
+              <feGaussianBlur in="d" stdDeviation="1.4" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="d" />
+              </feMerge>
+            </filter>
+            <!-- Bristled dry-brush stroke filter -->
+            <filter id="wc-dry" x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04 0.22" numOctaves="3" seed="19" result="t" />
+              <feDisplacementMap in="SourceGraphic" in2="t" scale="13" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
+
+        <!-- Cluster 1 (top-left corner — kept on mobile): Layered cobalt wash + wet orange kiss + flicked droplets -->
+        <svg class="hero-splash hero-splash--tl" viewBox="0 0 460 360" aria-hidden="true">
+          <g filter="url(#wc-bleed)">
+            <path d="M-32,26 C18,-26 132,-18 186,24 C232,60 282,42 308,92 C332,140 264,196 206,184 C152,172 132,248 68,236 C12,226 -24,174 -32,118 Z" fill="#2350D8" fill-opacity="0.44" />
+            <path d="M18,52 C72,10 156,22 204,70 C242,108 194,162 136,154 C84,146 48,196 10,158 C-18,128 -16,80 18,52 Z" fill="#2350D8" fill-opacity="0.34" />
+            <path d="M142,8 C178,-14 236,4 252,42 C266,76 220,98 190,78 C164,60 116,26 142,8 Z" fill="#EC6A26" fill-opacity="0.34" />
+          </g>
+          <g filter="url(#wc-bloom)" fill="none" stroke-linecap="round">
+            <path d="M22,86 C76,42 152,52 194,96 C228,132 186,174 134,168" stroke="#2350D8" stroke-width="2.2" stroke-opacity="0.38" />
+            <path d="M158,18 C196,6 232,26 238,56" stroke="#EC6A26" stroke-width="1.8" stroke-opacity="0.34" />
+          </g>
+          <g filter="url(#wc-dry)" stroke-linecap="round" fill="none">
+            <path d="M12,238 C76,204 148,184 232,176" stroke="#2350D8" stroke-width="6.5" stroke-opacity="0.34" />
+            <path d="M40,256 C106,224 176,208 256,202" stroke="#EC6A26" stroke-width="4.2" stroke-opacity="0.32" />
+            <path d="M206,96 C248,76 294,70 348,84" stroke="#2350D8" stroke-width="3.2" stroke-opacity="0.30" />
+            <path d="M168,144 C214,132 256,136 298,154" stroke="#2350D8" stroke-width="1.8" stroke-opacity="0.28" />
+          </g>
+          <g fill="#2350D8" fill-opacity="0.54">
+            <path d="M318,52 c5,-4 12,-1 11,5 c-1,6 -9,8 -13,3 c-3,-3 -1,-5 2,-8 z" />
+            <path d="M352,112 c3,-2 8,0 7,5 c-1,4 -8,5 -9,0 c-1,-2 0,-4 2,-5 z" />
+            <path d="M272,208 c3,-2 7,-1 6,4 c-1,3 -7,4 -8,1 z" />
+            <path d="M168,262 c4,-3 10,0 8,6 c-1,5 -9,6 -11,1 z" />
+            <path d="M112,296 c2,-2 6,0 5,3 c-1,3 -5,3 -6,0 z" />
+            <path d="M388,78 c2,-2 5,0 4,3 c-1,2 -5,3 -5,0 z" />
+          </g>
+          <g fill="#EC6A26" fill-opacity="0.50">
+            <path d="M294,146 c4,-2 8,0 7,4 c-1,4 -7,5 -9,1 z" />
+            <path d="M244,234 c3,-2 7,0 6,4 c-1,3 -6,3 -7,0 z" />
+            <path d="M126,276 c3,-2 7,0 6,3 c-1,4 -6,4 -7,0 z" />
+            <path d="M332,168 c2,-1 5,0 4,3 c-1,2 -4,2 -5,0 z" />
+          </g>
+        </svg>
+
+        <!-- Cluster 2 (top-right corner — desktop): Rich orange bloom + cobalt wet-on-wet kiss + flicks -->
+        <svg class="hero-splash hero-splash--tr" viewBox="0 0 460 340" aria-hidden="true">
+          <g filter="url(#wc-bleed)">
+            <path d="M222,2 C276,-28 386,-24 474,14 L474,196 C422,232 346,202 296,214 C242,228 196,178 208,124 C218,78 168,30 222,2 Z" fill="#EC6A26" fill-opacity="0.44" />
+            <path d="M276,48 C322,12 406,20 436,70 C458,108 424,166 372,162 C322,158 278,180 254,134 C236,100 242,74 276,48 Z" fill="#EC6A26" fill-opacity="0.34" />
+            <path d="M158,42 C192,16 244,22 258,60 C270,92 228,116 198,96 C174,80 138,58 158,42 Z" fill="#2350D8" fill-opacity="0.34" />
+          </g>
+          <g filter="url(#wc-bloom)" fill="none" stroke-linecap="round">
+            <path d="M266,94 C312,48 394,58 420,108 C438,144 396,184 344,180" stroke="#EC6A26" stroke-width="2.2" stroke-opacity="0.38" />
+            <path d="M174,56 C206,36 242,46 250,76" stroke="#2350D8" stroke-width="1.7" stroke-opacity="0.32" />
+          </g>
+          <g filter="url(#wc-dry)" stroke-linecap="round" fill="none">
+            <path d="M142,158 C202,142 272,150 356,182" stroke="#EC6A26" stroke-width="5.6" stroke-opacity="0.34" />
+            <path d="M118,104 C166,96 208,106 254,128" stroke="#2350D8" stroke-width="3.2" stroke-opacity="0.30" />
+            <path d="M168,188 C218,176 266,182 312,202" stroke="#EC6A26" stroke-width="2.2" stroke-opacity="0.28" />
+          </g>
+          <g fill="#EC6A26" fill-opacity="0.52">
+            <path d="M114,58 c4,-3 10,0 9,5 c-1,5 -9,6 -11,1 z" />
+            <path d="M158,202 c4,-2 8,0 7,4 c-1,4 -7,5 -9,1 z" />
+            <path d="M308,244 c4,-3 10,0 9,6 c-1,5 -9,6 -11,1 z" />
+            <path d="M84,126 c2,-2 6,0 5,3 c-1,3 -5,3 -6,0 z" />
+          </g>
+          <g fill="#2350D8" fill-opacity="0.48">
+            <path d="M204,174 c3,-2 8,0 7,5 c-1,4 -7,4 -9,0 z" />
+            <path d="M256,228 c3,-2 6,0 5,3 c-1,3 -6,3 -6,0 z" />
+            <path d="M128,158 c2,-2 5,0 4,3 c-1,2 -4,2 -5,0 z" />
+          </g>
+        </svg>
+
+        <!-- Cluster 3 (bottom-left edge — desktop): Sweeping orange wash + dry cobalt streaks -->
+        <svg class="hero-splash hero-splash--bl" viewBox="0 0 420 320" aria-hidden="true">
+          <g filter="url(#wc-bleed)">
+            <path d="M-32,102 C28,68 106,98 142,146 C180,196 254,186 266,242 C276,294 202,334 128,334 L-32,334 Z" fill="#EC6A26" fill-opacity="0.40" />
+            <path d="M18,162 C64,126 142,148 172,198 C196,240 152,290 98,284 C44,278 -10,254 -4,206 C0,182 0,174 18,162 Z" fill="#EC6A26" fill-opacity="0.30" />
+            <path d="M168,214 C198,192 246,204 252,238 C258,266 218,284 190,268 C166,254 148,228 168,214 Z" fill="#2350D8" fill-opacity="0.28" />
+          </g>
+          <g filter="url(#wc-bloom)" fill="none" stroke-linecap="round">
+            <path d="M24,148 C84,128 148,152 178,202" stroke="#EC6A26" stroke-width="2.0" stroke-opacity="0.34" />
+          </g>
+          <g filter="url(#wc-dry)" stroke-linecap="round" fill="none">
+            <path d="M16,90 C84,118 156,142 232,152" stroke="#EC6A26" stroke-width="4.8" stroke-opacity="0.32" />
+            <path d="M158,194 C214,178 266,178 312,194" stroke="#2350D8" stroke-width="3.0" stroke-opacity="0.30" />
+            <path d="M214,234 C258,224 298,228 338,244" stroke="#EC6A26" stroke-width="2.0" stroke-opacity="0.26" />
+          </g>
+          <g fill="#2350D8" fill-opacity="0.50">
+            <path d="M218,116 c4,-2 8,0 7,5 c-1,4 -8,5 -9,0 z" />
+            <path d="M294,230 c4,-3 10,0 9,5 c-1,5 -9,6 -11,1 z" />
+            <path d="M328,176 c2,-2 6,0 5,3 c-1,3 -5,3 -6,0 z" />
+          </g>
+          <g fill="#EC6A26" fill-opacity="0.48">
+            <path d="M282,166 c3,-2 7,0 6,4 c-1,3 -6,3 -7,0 z" />
+            <path d="M338,268 c3,-2 6,0 5,3 c-1,3 -6,3 -6,0 z" />
+          </g>
+        </svg>
+
+        <!-- Cluster 4 (bottom-right corner — kept on mobile): Bold cobalt bloom + orange flecks -->
+        <svg class="hero-splash hero-splash--br" viewBox="0 0 470 360" aria-hidden="true">
+          <g filter="url(#wc-bleed)">
+            <path d="M174,226 C198,166 266,128 332,148 C384,162 414,88 486,102 L486,374 L152,374 C128,332 148,278 174,226 Z" fill="#2350D8" fill-opacity="0.46" />
+            <path d="M242,216 C284,178 376,174 422,226 C458,268 418,326 356,324 C298,322 238,304 226,264 C218,240 226,228 242,216 Z" fill="#2350D8" fill-opacity="0.34" />
+            <path d="M132,276 C160,242 216,246 230,284 C240,316 196,342 162,326 C134,312 114,296 132,276 Z" fill="#EC6A26" fill-opacity="0.34" />
+          </g>
+          <g filter="url(#wc-bloom)" fill="none" stroke-linecap="round">
+            <path d="M226,256 C252,196 322,168 386,188" stroke="#2350D8" stroke-width="2.2" stroke-opacity="0.38" />
+            <path d="M148,292 C178,264 212,268 222,298" stroke="#EC6A26" stroke-width="1.8" stroke-opacity="0.34" />
+          </g>
+          <g filter="url(#wc-dry)" stroke-linecap="round" fill="none">
+            <path d="M146,172 C214,142 288,124 378,116" stroke="#2350D8" stroke-width="5.4" stroke-opacity="0.34" />
+            <path d="M112,216 C160,196 212,192 262,202" stroke="#EC6A26" stroke-width="3.6" stroke-opacity="0.32" />
+            <path d="M196,128 C254,108 312,102 368,108" stroke="#2350D8" stroke-width="2.0" stroke-opacity="0.28" />
+          </g>
+          <g fill="#2350D8" fill-opacity="0.54">
+            <path d="M112,148 c5,-4 11,0 10,6 c-1,5 -9,6 -12,1 z" />
+            <path d="M226,92 c4,-3 9,0 8,5 c-1,4 -8,5 -10,0 z" />
+            <path d="M78,256 c3,-2 7,0 6,4 c-1,3 -6,4 -7,0 z" />
+            <path d="M306,68 c2,-2 6,0 5,3 c-1,3 -5,3 -6,0 z" />
+          </g>
+          <g fill="#EC6A26" fill-opacity="0.50">
+            <path d="M168,120 c4,-2 8,0 7,5 c-1,4 -7,4 -9,0 z" />
+            <path d="M276,74 c3,-2 7,0 6,4 c-1,3 -6,3 -7,0 z" />
+            <path d="M98,194 c2,-2 5,0 4,3 c-1,2 -4,2 -5,0 z" />
+          </g>
+        </svg>
+
+        <!-- Cluster 5 (upper mid-right subtle accent — desktop): Delicate wet-on-wet cobalt/orange kiss -->
+        <svg class="hero-splash hero-splash--edge" viewBox="0 0 260 220" aria-hidden="true">
+          <g filter="url(#wc-bleed)">
+            <path d="M68,62 C110,26 178,42 194,84 C208,122 168,164 124,150 C88,138 36,90 68,62 Z" fill="#2350D8" fill-opacity="0.28" />
+            <path d="M132,102 C164,80 212,94 218,126 C224,154 186,176 156,160 C132,146 112,116 132,102 Z" fill="#EC6A26" fill-opacity="0.28" />
+          </g>
+          <g filter="url(#wc-dry)" stroke-linecap="round" fill="none">
+            <path d="M16,136 C68,112 126,102 186,116" stroke="#2350D8" stroke-width="2.6" stroke-opacity="0.28" />
+            <path d="M58,158 C108,142 154,142 198,156" stroke="#EC6A26" stroke-width="1.8" stroke-opacity="0.26" />
+          </g>
+          <path d="M46,32 c3,-2 7,0 6,4 c-1,3 -6,3 -7,0 z" fill="#EC6A26" fill-opacity="0.44" />
+          <path d="M210,48 c3,-2 7,0 6,4 c-1,3 -6,3 -7,0 z" fill="#2350D8" fill-opacity="0.44" />
+        </svg>
+      </div>
+
+      <div class="container hero-shell">
+        <!-- Symmetrical three-column composition -->
+        <div class="hero-stage">
+          <!-- LEFT: Name -->
+          <div class="hero-col hero-left">
+            <h1 class="hero-name" id="hero-name" aria-label="Abhilash Bannan">
+              <span class="hero-name-word" aria-hidden="true"><span class="hero-char" style="--ci:0">A</span><span
+                  class="hero-char" style="--ci:1">b</span><span class="hero-char" style="--ci:2">h</span><span
+                  class="hero-char" style="--ci:3">i</span><span class="hero-char" style="--ci:4">l</span><span
+                  class="hero-char" style="--ci:5">a</span><span class="hero-char" style="--ci:6">s</span><span
+                  class="hero-char" style="--ci:7">h</span></span>
+              <span class="hero-name-word" aria-hidden="true"><span class="hero-char" style="--ci:8">B</span><span
+                  class="hero-char" style="--ci:9">a</span><span class="hero-char" style="--ci:10">n</span><span
+                  class="hero-char" style="--ci:11">n</span><span class="hero-char" style="--ci:12">a</span><span
+                  class="hero-char" style="--ci:13">n</span></span>
+            </h1>
+          </div>
+
+          <!-- CENTER: Ink-sketch Portrait painted directly on page with real closed-eye blink -->
+          <figure class="hero-portrait-wrap" id="hero-portrait">
+            <div class="hero-portrait-frame" id="hero-portrait-frame">
+              <img
+                src="portrait.webp"
+                alt="Ink and watercolor portrait of Abhilash Bannan with code symbols"
+                class="hero-photo"
+                id="hero-photo"
+                width="640"
+                height="640"
+                decoding="async"
+                draggable="false"
+                fetchpriority="high"
+              />
+              <img
+                src="portrait-closed.webp"
+                alt=""
+                class="hero-photo-closed"
+                id="hero-photo-closed"
+                width="640"
+                height="640"
+                decoding="async"
+                draggable="false"
+                aria-hidden="true"
+              />
+            </div>
+          </figure>
+
+          <!-- RIGHT: Professional Identity -->
+          <div class="hero-col hero-right" id="hero-right">
+            <p class="hero-role">Software Developer</p>
+            <p class="hero-tagline">Building web, mobile, and AI apps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About Me — VS Code-Style Split Workbench -->
+    <section class="section about-section" id="about">
+      <canvas class="about-burst-canvas" id="about-burst-canvas" aria-hidden="true"></canvas>
+      <canvas class="about-sigil-canvas" id="about-sigil-canvas" aria-hidden="true"></canvas>
+      <div class="container about-wrap">
+        <div class="ide-head">
+          <h2 class="ide-section-title">About</h2>
+        </div>
+
+        <div class="about-split">
+          <!-- Left column: edge-faded punch video (no visible box edges) -->
+          <div class="about-video-col">
+            <div class="about-video-stage">
+              <video
+                id="about-video"
+                class="about-video"
+                data-src="me.mp4"
+                poster="video-poster.webp"
+                muted
+                playsinline
+                preload="none"
+                aria-label="Abhilash Bannan punch clip"
+              ></video>
+            </div>
+          </div>
+
+          <!-- Right column: IDE workbench -->
+          <div class="ide-window" id="ide-window">
+          <!-- Window title bar -->
+          <div class="ide-titlebar">
+            <div class="ide-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="ide-breadcrumb">
+              <strong id="ide-active-file">about.md</strong>
+            </div>
+            <div class="ide-title-actions">
+              <button class="ide-copy-btn" id="ide-copy-json" type="button" hidden>Copy JSON</button>
+              <button
+                type="button"
+                id="about-run-btn"
+                class="about-run-btn"
+                aria-label="Run video animation"
+                title="Play clip and trigger burst"
+              >
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.2 1.5L3.4 8.8h4.2L6.8 14.5l5.8-7.3H8.4z" fill="currentColor" fill-opacity="0.22"></path>
+                </svg>
+                <span class="about-run-label">Run</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ide-shell">
+            <!-- Left compact explorer sidebar -->
+            <aside class="ide-sidebar" aria-label="About files">
+              <div class="ide-folder-name">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M2 4.5h4l1.3 1.5H14v6.5H2z"></path>
+                </svg>
+                <span>abhilash</span>
+              </div>
+
+              <div class="ide-tablist" role="tablist" aria-label="About workbench tabs" aria-orientation="vertical">
+                <button
+                  class="ide-file-btn active"
+                  type="button"
+                  role="tab"
+                  id="ide-tab-about"
+                  data-ide-tab="about"
+                  data-file="about.md"
+                  aria-selected="true"
+                  aria-controls="ide-panel-about"
+                  tabindex="0"
+                >
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                    <path d="M3.5 2h6l3 3v9h-9z"></path>
+                    <path d="M9.5 2v3h3"></path>
+                    <path d="M5.5 8.5h5M5.5 11h3.5"></path>
+                  </svg>
+                  <span>about.md</span>
+                </button>
+
+                <button
+                  class="ide-file-btn"
+                  type="button"
+                  role="tab"
+                  id="ide-tab-skills"
+                  data-ide-tab="skills"
+                  data-file="skills.json"
+                  aria-selected="false"
+                  aria-controls="about-skills"
+                  tabindex="-1"
+                >
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                    <path d="M6 3.5c-1.1 0-1.5.5-1.5 1.5v1.6c0 .8-.4 1.4-1.2 1.4.8 0 1.2.6 1.2 1.4V11c0 1 .4 1.5 1.5 1.5"></path>
+                    <path d="M10 3.5c1.1 0 1.5.5 1.5 1.5v1.6c0 .8.4 1.4 1.2 1.4-.8 0-1.2.6-1.2 1.4V11c0 1-.4 1.5-1.5 1.5"></path>
+                  </svg>
+                  <span>skills.json</span>
+                </button>
+
+                <button
+                  class="ide-file-btn"
+                  type="button"
+                  role="tab"
+                  id="ide-tab-education"
+                  data-ide-tab="education"
+                  data-file="education.md"
+                  aria-selected="false"
+                  aria-controls="education"
+                  tabindex="-1"
+                >
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                    <path d="M3.5 2h6l3 3v9h-9z"></path>
+                    <path d="M9.5 2v3h3"></path>
+                    <path d="M5.5 8.5l2.5-1.2 2.5 1.2-2.5 1.2z"></path>
+                  </svg>
+                  <span>education.md</span>
+                </button>
+              </div>
+            </aside>
+
+            <!-- Right split editor pane -->
+            <div class="ide-main">
+              <!-- Panel 1: about.md -->
+              <div
+                class="ide-panel active"
+                id="ide-panel-about"
+                role="tabpanel"
+                aria-labelledby="ide-tab-about"
+                data-ide-panel="about"
+              >
+                <div class="ide-about-copy">
+                  <p class="ide-md-h1"><span class="ide-hash">#</span> Abhilash Bannan</p>
+                  <p class="ide-lead">
+                    CSE student at Geethanjali (2024&ndash;2028). I build web, mobile, and AI apps.
+                  </p>
+                  <p class="ide-body">
+                    I work on REST APIs with SQL and auth, Gemini API features, and mobile apps like Hostella. Earlier, I interned at VIJAS Technologies working on data cleaning and analysis in Python.
+                  </p>
+                  <p class="ide-body">
+                    When I&rsquo;m not building projects, I practice DSA on LeetCode and learn application security fundamentals (OWASP Top 10, networking, and Linux).
+                  </p>
+                  <div class="ide-quick-meta">
+                    <span>Open to internships</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 2: skills.json (preserves #about-skills anchor) -->
+              <div
+                class="ide-panel"
+                id="about-skills"
+                role="tabpanel"
+                aria-labelledby="ide-tab-skills"
+                data-ide-panel="skills"
+                hidden
+              >
+                <div class="ide-code" role="region" aria-label="Skills JSON">
+                  <div class="ide-line"><span class="ide-ln">1</span><span class="ide-punc">{</span></div>
+                  <div class="ide-line"><span class="ide-ln">2</span><span class="ide-in1"><span class="ide-key">&quot;languages&quot;</span><span class="ide-punc">: [</span><span class="ide-str">&quot;Python&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Java&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;C&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;C++&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;SQL&quot;</span><span class="ide-punc">],</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">3</span><span class="ide-in1"><span class="ide-key">&quot;webAndMobile&quot;</span><span class="ide-punc">: [</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">4</span><span class="ide-in2"><span class="ide-str">&quot;React.js&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Node.js&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Express.js&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;MySQL&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Firebase&quot;</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">5</span><span class="ide-in1"><span class="ide-punc">],</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">6</span><span class="ide-in1"><span class="ide-key">&quot;ai&quot;</span><span class="ide-punc">: [</span><span class="ide-str">&quot;Gemini API&quot;</span><span class="ide-punc">],</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">7</span><span class="ide-in1"><span class="ide-key">&quot;apis&quot;</span><span class="ide-punc">: [</span><span class="ide-str">&quot;OpenWeather&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Stadia Maps&quot;</span><span class="ide-punc">],</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">8</span><span class="ide-in1"><span class="ide-key">&quot;tools&quot;</span><span class="ide-punc">: [</span><span class="ide-str">&quot;Git&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;VS Code&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;PyCharm&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Google Colab&quot;</span><span class="ide-punc">],</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">9</span><span class="ide-in1"><span class="ide-key">&quot;focus&quot;</span><span class="ide-punc">: [</span><span class="ide-str">&quot;Full-Stack&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;AI / LLM&quot;</span><span class="ide-punc">, </span><span class="ide-str">&quot;Application Security&quot;</span><span class="ide-punc">],</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">10</span><span class="ide-in1"><span class="ide-key">&quot;featuredProjects&quot;</span><span class="ide-punc">: [</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">11</span><span class="ide-in2"><a class="ide-code-link" href="#projects" data-open-project="hostella">&quot;Hostella&quot;</a><span class="ide-punc">, </span><a class="ide-code-link" href="#projects" data-open-project="coderefiner">&quot;CodeRefiner&quot;</a></span></div>
+                  <div class="ide-line"><span class="ide-ln">12</span><span class="ide-in1"><span class="ide-punc">]</span></span></div>
+                  <div class="ide-line"><span class="ide-ln">13</span><span class="ide-punc">}</span></div>
+                </div>
+                <p class="ide-code-note">Tip: click <strong>&quot;Hostella&quot;</strong> or <strong>&quot;CodeRefiner&quot;</strong> above to jump straight to it in Projects.</p>
+              </div>
+
+              <!-- Panel 3: education.md (preserves #education anchor) -->
+              <div
+                class="ide-panel"
+                id="education"
+                role="tabpanel"
+                aria-labelledby="ide-tab-education"
+                data-ide-panel="education"
+                hidden
+              >
+                <p class="ide-md-h1"><span class="ide-hash">#</span> Education</p>
+                <div class="ide-edu-grid">
+                  <article class="ide-edu-card">
+                    <div class="ide-edu-top">
+                      <h3>B.Tech, Computer Science (CSE)</h3>
+                      <span class="ide-edu-badge">2024 – 2028</span>
+                    </div>
+                    <p class="ide-edu-school">Geethanjali College of Engineering and Technology</p>
+                    <div class="ide-edu-foot">
+                      <span class="ide-edu-label">CGPA</span>
+                      <strong class="ide-edu-score">8.3</strong>
+                    </div>
+                  </article>
+
+                  <article class="ide-edu-card">
+                    <div class="ide-edu-top">
+                      <h3>Intermediate</h3>
+                      <span class="ide-edu-badge">2022 – 2024</span>
+                    </div>
+                    <p class="ide-edu-school">Sri Chaitanya College, State Board</p>
+                    <div class="ide-edu-foot">
+                      <span class="ide-edu-label">Score</span>
+                      <strong class="ide-edu-score">9.6</strong>
+                    </div>
+                  </article>
+                </div>
+                <p class="ide-edu-note">
+                  <span class="ide-hash">&gt;</span> Coursework: Data Structures &amp; Algorithms (DSA), System Design, Databases, and Programming.
+                </p>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Projects — Full-Screen White Concave Curved 3D Window (Physics & Micro-Details) -->
+    <section class="section projects-section" id="projects">
+      <div class="proj-cyl-shell">
+        <div class="proj-cyl-frame" id="proj-cyl-frame" tabindex="0" aria-label="Projects concave curved 3D showcase">
+          <!-- Opening black "PROJECTS" card: uneven bottom-to-top ash disintegration rising upward, then files unfold -->
+          <div class="proj-intro-overlay" id="proj-intro-overlay" aria-hidden="true">
+            <canvas class="proj-snap-canvas" id="proj-snap-canvas" aria-hidden="true"></canvas>
+            <div class="proj-intro-box" id="proj-intro-box">
+              <div class="proj-intro-grid" aria-hidden="true"></div>
+              <div class="proj-intro-sheen" aria-hidden="true"></div>
+              <span class="proj-intro-bracket tl" aria-hidden="true"></span>
+              <span class="proj-intro-bracket tr" aria-hidden="true"></span>
+              <span class="proj-intro-bracket bl" aria-hidden="true"></span>
+              <span class="proj-intro-bracket br" aria-hidden="true"></span>
+
+              <div class="proj-intro-meta proj-intro-meta-top">
+                <span class="proj-intro-tag"><i class="proj-intro-dot"></i>AB. / ARCHIVE</span>
+                <span class="proj-intro-rule"></span>
+                <span class="proj-intro-tag">SELECTED WORKS</span>
+              </div>
+
+              <div class="proj-intro-center">
+                <span class="proj-intro-title">PROJECTS</span>
+                <span class="proj-intro-divider"></span>
+                <span class="proj-intro-sub">SOFTWARE &middot; AI &middot; SYSTEMS</span>
+              </div>
+
+              <div class="proj-intro-meta proj-intro-meta-bottom">
+                <span class="proj-intro-tag">FULL-STACK &middot; MOBILE</span>
+                <span class="proj-intro-ticks" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span class="proj-intro-tag">2025 &mdash; 2026</span>
+              </div>
+
+              <span class="proj-intro-edge" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Persistent studio backdrop shared seamlessly by both the 3D showcase and open project view -->
+          <div class="proj-stage-backdrop" aria-hidden="true">
+            <div class="proj-ambient-glow" id="proj-ambient-glow"></div>
+            <svg class="proj-concave-guides" viewBox="0 0 1440 760" preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M 0 110 Q 720 185 1440 110" fill="none" stroke="#e8e8e8" stroke-width="1" />
+              <path d="M 0 650 Q 720 575 1440 650" fill="none" stroke="#e8e8e8" stroke-width="1" />
+              <line x1="720" y1="0" x2="720" y2="760" stroke="#f1f1f1" stroke-width="1" stroke-dasharray="4 6" />
+            </svg>
+            <div class="proj-speed-lines" id="proj-speed-lines">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="proj-watermark" id="proj-watermark">PROJECTS</span>
+          </div>
+
+          <!-- Persistent topbar kept visible on BOTH carousel & open project view so it stays the exact same page -->
+          <div class="proj-cyl-topbar">
+            <div class="proj-topbar-left">
+              <button class="proj-topbar-back" id="proj-drawer-back" type="button" aria-label="Back to projects"
+                hidden>&larr; Back</button>
+            </div>
+            <h2 class="proj-page-title" id="proj-page-title" aria-label="Projects">
+              <svg class="proj-hello-svg" viewBox="24 12 454 140" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path class="hello-stroke hello-p-stem" pathLength="1"
+                  d="M 67.0 26.0 C 65.0 34.0, 63.0 41.3, 61.0 50.0 C 59.0 58.7, 57.2 68.8, 55.0 78.0 C 52.8 87.2, 50.3 96.0, 48.0 105.0" />
+                <path class="hello-stroke hello-p-bowl" pathLength="1"
+                  d="M 38.0 43.0 C 41.3 38.0, 41.3 31.3, 48.0 28.0 C 54.7 24.7, 68.0 23.3, 78.0 23.0 C 88.0 22.7, 100.3 23.0, 108.0 26.0 C 115.7 29.0, 122.3 35.3, 124.0 41.0 C 125.7 46.7, 122.7 55.2, 118.0 60.0 C 113.3 64.8, 106.0 68.8, 96.0 70.0 C 86.0 71.2, 70.7 68.0, 58.0 67.0" />
+                <path class="hello-stroke hello-rojects" pathLength="1"
+                  d="M 116 94 C 125 83, 133 68, 140 68 C 145 68, 147 72, 156 69 C 155 82, 151 98, 158 103 C 166 108, 178 96, 184 82 C 192 68, 213 67, 214 82 C 215 98, 200 107, 187 101 C 176 96, 177 77, 191 70 C 202 65, 216 74, 228 73 C 235 72, 238 69, 241 68 C 236 90, 229 124, 219 135 C 211 144, 199 139, 202 127 C 206 113, 229 101, 252 91 C 272 82, 286 73, 283 68 C 280 62, 265 65, 260 80 C 255 95, 266 106, 283 102 C 296 99, 307 84, 319 73 C 327 66, 338 67, 339 71 C 334 65, 318 68, 313 83 C 308 98, 320 106, 336 102 C 350 98, 364 81, 377 52 C 383 38, 386 30, 385 28 C 381 48, 370 84, 372 97 C 374 106, 388 104, 404 89 C 414 80, 421 69, 424 66 C 430 74, 444 83, 441 96 C 438 106, 421 107, 413 100 C 423 106, 443 102, 463 87" />
+                <path class="hello-stroke hello-j-dot" pathLength="1" d="M 244 48 C 244.5 48, 244.5 48.5, 244 49" />
+                <path class="hello-stroke hello-t-bar" pathLength="1" d="M 360 52 C 374 51, 388 50, 401 49" />
+              </svg>
+            </h2>
+            <div class="proj-cyl-arrows">
+              <button class="proj-cyl-arrow" id="proj-cyl-prev" type="button"
+                aria-label="Previous project">&larr;</button>
+              <button class="proj-cyl-arrow" id="proj-cyl-next" type="button" aria-label="Next project">&rarr;</button>
+            </div>
+          </div>
+
+          <!-- Concave Carousel View (default) -->
+          <div class="proj-frame-view" id="proj-cyl-view">
+            <!-- True Concave Panoramic Curved 3D Window -->
+            <div class="proj-cyl-viewport" id="proj-cyl-viewport">
+              <div class="proj-cyl-ring" id="proj-cyl-ring"></div>
+            </div>
+
+            <!-- Bottom continuous momentum rail (no dots, no numbering) + subtle hint -->
+            <div class="proj-bottom-bar">
+              <div class="proj-rail" aria-hidden="true">
+                <span class="proj-rail-fill" id="proj-rail-fill"></span>
+              </div>
+              <p class="proj-cyl-hint">Scroll &middot; Flick &middot; Arrow keys &middot; Click center card to expand
+              </p>
+            </div>
+          </div>
+
+          <!-- In-Window Software Developer Specification View (opens inside this exact same window) -->
+          <div class="proj-drawer" id="proj-drawer" role="region" aria-label="Project specification" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Experience — Cobalt Blue (#2350D8) & Orange (#EC6A26) Timeline Diagram -->
+    <section class="section exp-section" id="experience">
+      <div class="container exp-container">
+        <div class="exp-sticky-head">
+          <div>
+            <h2>Experience</h2>
+          </div>
+        </div>
+
+        <div class="exp-timeline" id="exp-timeline" role="list" aria-label="Experience timeline">
+          <div class="exp-timeline-spine" aria-hidden="true">
+            <span class="exp-timeline-spine-fill" id="exp-spine-fill"></span>
+            <span class="exp-timeline-head" id="exp-spine-head"></span>
+          </div>
+
+          <!-- Box 01 (Blue): College — Geethanjali College of Engineering and Technology -->
+          <div class="exp-tl-item exp-tl-blue" role="listitem" data-tl-node="0">
+            <div class="exp-tl-node" aria-hidden="true"></div>
+
+            <article class="exp-tl-card">
+              <div class="exp-box-left">
+                <span class="exp-role-pill exp-pill-blue">Education</span>
+                <span class="exp-tl-date-inline">2024 &ndash; 2028</span>
+              </div>
+
+              <div class="exp-box-right">
+                <h3 class="exp-tl-title mask-line">
+                  <span class="mask-inner" style="--delay: 0.08s">Geethanjali College of Engineering and Technology</span>
+                </h3>
+                <p class="exp-tl-org">B.Tech, Computer Science</p>
+                <p class="exp-box-desc">
+                  Undergraduate CSE coursework focused on DSA, system design, databases, and programming.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Box 02 (Orange): VIJAS Technologies -->
+          <div class="exp-tl-item exp-tl-orange" role="listitem" data-tl-node="1">
+            <div class="exp-tl-node" aria-hidden="true"></div>
+
+            <article class="exp-tl-card">
+              <div class="exp-box-left">
+                <span class="exp-role-pill exp-pill-orange">Internship</span>
+                <span class="exp-tl-date-inline">May &ndash; Jun 2026</span>
+              </div>
+
+              <div class="exp-box-right">
+                <h3 class="exp-tl-title mask-line">
+                  <span class="mask-inner" style="--delay: 0.16s">VIJAS Technologies</span>
+                </h3>
+                <p class="exp-tl-org">Agentic AI Intern</p>
+                <p class="exp-box-desc">
+                  Cleaned and analyzed 5,000+ records with Python, Pandas, and NumPy &mdash; fixing missing values, duplicates, and outliers for ML workflows.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Box 03 (Blue): Hostella -->
+          <div class="exp-tl-item exp-tl-blue" role="listitem" data-tl-node="2">
+            <div class="exp-tl-node" aria-hidden="true"></div>
+
+            <article class="exp-tl-card">
+              <div class="exp-box-left">
+                <span class="exp-role-pill exp-pill-blue">Freelance</span>
+                <span class="exp-tl-date-inline">Sep &ndash; Oct 2026</span>
+              </div>
+
+              <div class="exp-box-right">
+                <h3 class="exp-tl-title mask-line">
+                  <span class="mask-inner" style="--delay: 0.24s">Hostella</span>
+                </h3>
+                <p class="exp-tl-org">Hostel App Developer</p>
+                <p class="exp-box-desc">
+                  Built and refined Hostella end-to-end &mdash; forms, QR codes, persistent auth, PDF renter records, and push notifications.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Achievements & Certifications -->
+    <section class="section section-alt" id="achievements">
+      <div class="container single-col">
+        <div class="section-head">
+          <span class="section-index">04 / Achievements</span>
+          <h2>Achievements &amp; Certifications</h2>
+          <p>Bootcamps, courses, and hackathons completed.</p>
+        </div>
+
+        <article class="card reveal">
+          <ul class="bullet-list achievements-list">
+            <li><strong>Certificate of Merit</strong> — 5-Day LLM Bootcamp, Geethanjali College of Engineering and
+              Technology</li>
+            <li><strong>Programming for Problem Solving</strong> — NPTEL</li>
+            <li><strong>100 Days Python Bootcamp</strong> — Udemy</li>
+            <li><strong>Hackathons</strong> — Participated in Nexovate (GCTC) and VNR Design-a-thon</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 / Contact -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner">
+        <div class="section-head">
+          <span class="section-index">05 / Contact</span>
+          <h2>Get in Touch</h2>
+          <p>Feel free to reach out for internships, collaborations, or project discussions.</p>
+        </div>
+
+        <div class="contact-card card reveal">
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <div class="contact-value-group">
+              <a href="mailto:abhilashbannan@gmail.com">abhilashbannan@gmail.com</a>
+              <button class="copy-btn" id="copy-email" type="button" data-copy="abhilashbannan@gmail.com">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">Phone</span>
+            <a href="tel:8919298003">8919298003</a>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">Profiles</span>
+            <div class="profile-links compact">
+              <a href="#" data-profile="github" title="Add your GitHub URL in index.html">GitHub <span
+                  aria-hidden="true">&nearr;</span></a>
+              <a href="#" data-profile="linkedin" title="Add your LinkedIn URL in index.html">LinkedIn <span
+                  aria-hidden="true">&nearr;</span></a>
+              <a href="https://leetcode.com/u/abhilashbannan/" target="_blank" rel="noopener noreferrer">LeetCode <span
+                  aria-hidden="true">&nearr;</span></a>
+              <a href="#" data-profile="codechef" title="Add your CodeChef URL in index.html">CodeChef <span
+                  aria-hidden="true">&nearr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>&copy; <span id="year">2026</span> Abhilash Bannan</p>
+          <span class="footer-status" id="footer-clock" aria-live="off">
+            <span class="footer-live-dot" aria-hidden="true"></span>
+            <span id="footer-time">IST</span>
+          </span>
+          <a href="#top" class="footer-top-link">Back to top <span aria-hidden="true">&uarr;</span></a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=185"></script>
+  <script src="splash/splash.js?v=186"></script>
+</body>
+
+</html>
