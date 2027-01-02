@@ -1554,3 +1554,19 @@
   .av-flip.is-flipped .av-face--front { opacity: 0; pointer-events: none; visibility: hidden; }
   .av-flip.is-flipped .av-face--back { opacity: 1; pointer-events: auto; visibility: visible; }
 }
+
+/* Mobile (<= 900px): content-only, zero animations — desktop (> 900px) unchanged */
+@media (max-width: 900px) {
+  #achievements *, #achievements *::before, #achievements *::after, .av-dlg {
+    animation: none !important;
+    transition: none !important;
+  }
+  .av-rip { display: none !important; }
+  .av-bg::before, .av-bg::after { animation: none !important; }
+  .av-title-lead, .av-title-tail { opacity: 1 !important; transform: none !important; }
+  .av-drum-slot { will-change: auto !important; }
+  .av-flip.is-flipped .av-flip-inner { transform: none; }
+  .av-face--back { transform: none; opacity: 0; pointer-events: none; visibility: hidden; }
+  .av-flip.is-flipped .av-face--front { opacity: 0; pointer-events: none; visibility: hidden; }
+  .av-flip.is-flipped .av-face--back { opacity: 1; pointer-events: auto; visibility: visible; }
+}

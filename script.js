@@ -27,6 +27,7 @@
 
   // Straight-Line Needle Preloader + WebGL Liquid-Ink Marble Wipe -> Hero Name Letter-by-Letter After Complete
   const rootEl = document.documentElement;
+  const mobileMq = window.matchMedia('(max-width: 900px)');
   const preloaderEl = document.getElementById('preloader');
   const preloaderCounterEl = document.getElementById('preloader-counter');
   const inkCanvasEl = document.getElementById('preloader-ink-canvas');
@@ -550,8 +551,9 @@
   };
 
   const runPreloader = () => {
-    if (!rootEl.hasAttribute('data-loader') || !preloaderEl) {
+    if (mobileMq.matches || !rootEl.hasAttribute('data-loader') || !preloaderEl) {
       rootEl.removeAttribute('data-loader');
+      rootEl.removeAttribute('data-hero-reveal');
       return;
     }
 
@@ -666,7 +668,7 @@
     const heroSplashes = document.getElementById('hero-splashes');
     if (!heroPhoto) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px)');
     let revealed = false;
 
     const startReveal = () => {
@@ -866,23 +868,25 @@
   syncChromeContrast();
 
   // Pause full-viewport blurred ribbon animations whenever #about or #experience is off-screen
-  // (keeps identical visuals while visible, cuts off-screen GPU usage to zero).
-  if ('IntersectionObserver' in window) {
-    const bgTargets = [aboutEl, expEl].filter(Boolean);
-    if (bgTargets.length) {
-      const bgObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            entry.target.classList.toggle('bg-active', entry.isIntersecting);
-          });
-        },
-        { rootMargin: '120px 0px 120px 0px', threshold: 0 }
-      );
-      bgTargets.forEach((el) => bgObs.observe(el));
+  // (keeps identical visuals while visible, cuts off-screen GPU usage to zero; skipped on mobile).
+  if (!mobileMq.matches) {
+    if ('IntersectionObserver' in window) {
+      const bgTargets = [aboutEl, expEl].filter(Boolean);
+      if (bgTargets.length) {
+        const bgObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle('bg-active', entry.isIntersecting);
+            });
+          },
+          { rootMargin: '120px 0px 120px 0px', threshold: 0 }
+        );
+        bgTargets.forEach((el) => bgObs.observe(el));
+      }
+    } else {
+      if (aboutEl) aboutEl.classList.add('bg-active');
+      if (expEl) expEl.classList.add('bg-active');
     }
-  } else {
-    if (aboutEl) aboutEl.classList.add('bg-active');
-    if (expEl) expEl.classList.add('bg-active');
   }
 
   // Toast helper
@@ -910,7 +914,7 @@
     const canvas = document.getElementById('tp-venom-canvas');
     const socials = document.getElementById('tp-socials');
     if (!canvas || !socials) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (mobileMq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
     const ctx = canvas.getContext('2d');
@@ -1493,7 +1497,7 @@
 
   // Hero -> About overlap veil (cached heroH = zero layout reflow during scroll; hero stays full 100% size)
   const heroPushEl = document.getElementById('top');
-  if (heroPushEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (heroPushEl && !mobileMq.matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let heroPushRaf = null;
     let cachedHeroH = Math.max(1, heroPushEl.offsetHeight || window.innerHeight || 900);
     const updateHeroOverlap = () => {
@@ -1558,7 +1562,7 @@
 
   // Experience: Kinetic mask reveal
   const expSection = document.getElementById('experience');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px)').matches;
   let expAnimatedOnce = false;
 
   const triggerExpAnimation = () => {
@@ -2992,9 +2996,9 @@
   // Ensure initial chrome contrast state matches scroll position on load
   syncChromeContrast();
 
-  // Reveal cards on scroll
+  // Reveal cards on scroll (instant visible on mobile)
   const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if (!mobileMq.matches && 'IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -3060,7 +3064,7 @@
   // Silky 60fps half-viewport settle glide (custom rAF cubic-out curve + behavior:'instant'
   // so CSS scroll-behavior: smooth never fights or double-eases our animation)
   (() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (mobileMq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const snapSections = Array.from(document.querySelectorAll('main > section[id]'));
     if (snapSections.length < 2) return;
 

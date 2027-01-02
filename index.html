@@ -32,7 +32,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=228" />
+  <link rel="stylesheet" href="styles.css?v=229" />
   <noscript>
     <style>
       .preloader { display: none !important; }
@@ -42,8 +42,8 @@
   </noscript>
   <script>
     (function () {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion) {
+      const noMotion = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 900px)').matches;
+      if (!noMotion) {
         document.documentElement.setAttribute('data-loader', 'pending');
       }
     })();
@@ -872,9 +872,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=210"></script>
-  <link rel="stylesheet" href="achievements-app/achievements.css?v=221">
-  <script src="achievements-app/achievements.js?v=221" defer></script>
+  <script src="script.js?v=211"></script>
+  <link rel="stylesheet" href="achievements-app/achievements.css?v=222">
+  <script src="achievements-app/achievements.js?v=222" defer></script>
 </body>
 
 </html>

@@ -2417,3 +2417,59 @@ html, body {
 }
 body, main { color: #171b26; }
 main > section { background-color: transparent; }
+
+/* Mobile (<= 900px): content-only, zero animations or heavy blurred GPU layers.
+   Desktop (> 900px) keeps every animation untouched. */
+@media (max-width: 900px) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .preloader,
+  .tp-venom-canvas,
+  .proj-intro-overlay,
+  .proj-speed-lines,
+  .exp-timeline-head,
+  .hero-splashes {
+    display: none !important;
+  }
+
+  /* Replace heavy blurred animated ribbons on mobile with crisp lightweight static washes */
+  .about-ribbon,
+  .exp-ribbon {
+    animation: none !important;
+    will-change: auto !important;
+    filter: none !important;
+    opacity: 0.28;
+  }
+
+  .about-grain,
+  .exp-grain {
+    display: none !important;
+  }
+
+  /* Show all section content immediately at full clarity */
+  .js-ready .reveal,
+  .js-ready .mask-inner,
+  .js-ready .mask-fade,
+  .exp-title-lead,
+  .exp-title-tail,
+  .js-ready .exp-tl-item .exp-tl-card,
+  .exp-tl-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .exp-timeline { --spine-p: 1 !important; }
+  .exp-sticky-head::after { transform: scaleX(1) !important; }
+  .exp-tl-blue .exp-tl-node { border-color: #f1eee5; background: #2350D8; }
+  .exp-tl-orange .exp-tl-node { border-color: #f1eee5; background: #EC6A26; }
+  .exp-tl-blue .exp-tl-card { box-shadow: 5px 5px 0 #2350D8; }
+  .exp-tl-orange .exp-tl-card { box-shadow: 5px 5px 0 #EC6A26; }
+  .hello-stroke { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  .hello-j-dot { transform: scale(1) !important; }
+  main>section.hero::after { opacity: 0 !important; }
+  .hero-photo-closed { display: none !important; }
+}
