@@ -814,19 +814,33 @@
     }
   })();
 
-  // Keep right-edge side dots high-contrast over crisp light sections (#top, #projects) and pure black (#about, #experience)
+  // Keep right-edge side dots high-contrast over crisp light sections (#top, #projects) and dark (#about, #experience)
+  // Offsets are cached on load/resize to prevent layout reflow on every scroll frame.
   const sideDotsEl = document.querySelector('.section-dots');
   const heroEl = document.getElementById('top');
   const aboutEl = document.getElementById('about');
   const expEl = document.getElementById('experience');
   const projEl = document.getElementById('projects');
+  let chromeBounds = { heroH: 0, aboutTop: 0, aboutEnd: 0, expTop: 0, expEnd: 0, projTop: 0, projEnd: 0 };
+  const measureChromeBounds = () => {
+    chromeBounds = {
+      heroH: heroEl ? heroEl.offsetHeight : 0,
+      aboutTop: aboutEl ? aboutEl.offsetTop : -1,
+      aboutEnd: aboutEl ? aboutEl.offsetTop + aboutEl.offsetHeight : -1,
+      expTop: expEl ? expEl.offsetTop : -1,
+      expEnd: expEl ? expEl.offsetTop + expEl.offsetHeight : -1,
+      projTop: projEl ? projEl.offsetTop : -1,
+      projEnd: projEl ? projEl.offsetTop + projEl.offsetHeight : -1,
+    };
+  };
   const syncChromeContrast = () => {
     if (!sideDotsEl) return;
     const midY = window.scrollY + window.innerHeight * 0.5;
-    const dotsHero = heroEl && midY < heroEl.offsetHeight;
-    const dotsAbout = aboutEl && midY >= aboutEl.offsetTop && midY < aboutEl.offsetTop + aboutEl.offsetHeight;
-    const dotsExp = expEl && midY >= expEl.offsetTop && midY < expEl.offsetTop + expEl.offsetHeight;
-    const dotsProj = projEl && midY >= projEl.offsetTop && midY < projEl.offsetTop + projEl.offsetHeight;
+    const b = chromeBounds;
+    const dotsHero = midY < b.heroH;
+    const dotsAbout = b.aboutTop >= 0 && midY >= b.aboutTop && midY < b.aboutEnd;
+    const dotsExp = b.expTop >= 0 && midY >= b.expTop && midY < b.expEnd;
+    const dotsProj = b.projTop >= 0 && midY >= b.projTop && midY < b.projEnd;
     sideDotsEl.classList.toggle('dots-on-light', Boolean(dotsHero || dotsProj));
     sideDotsEl.classList.toggle('dots-on-dark', Boolean(!dotsHero && !dotsProj && (dotsAbout || dotsExp)));
   };
@@ -839,9 +853,37 @@
       });
     }
   };
+  measureChromeBounds();
   window.addEventListener('scroll', requestChromeContrast, { passive: true });
-  window.addEventListener('resize', requestChromeContrast, { passive: true });
+  window.addEventListener('resize', () => {
+    measureChromeBounds();
+    requestChromeContrast();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    measureChromeBounds();
+    requestChromeContrast();
+  }, { once: true });
   syncChromeContrast();
+
+  // Pause full-viewport blurred ribbon animations whenever #about or #experience is off-screen
+  // (keeps identical visuals while visible, cuts off-screen GPU usage to zero).
+  if ('IntersectionObserver' in window) {
+    const bgTargets = [aboutEl, expEl].filter(Boolean);
+    if (bgTargets.length) {
+      const bgObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('bg-active', entry.isIntersecting);
+          });
+        },
+        { rootMargin: '120px 0px 120px 0px', threshold: 0 }
+      );
+      bgTargets.forEach((el) => bgObs.observe(el));
+    }
+  } else {
+    if (aboutEl) aboutEl.classList.add('bg-active');
+    if (expEl) expEl.classList.add('bg-active');
+  }
 
   // Toast helper
   const toastEl = document.getElementById('toast');
@@ -1733,10 +1775,9 @@
   const cylFrame = document.getElementById('proj-cyl-frame');
   const cylViewport = document.getElementById('proj-cyl-viewport');
   const cylRing = document.getElementById('proj-cyl-ring');
-  const cylTabsWrap = document.getElementById('proj-cyl-tabs');
+  const stageBackdropEl = document.querySelector('.proj-stage-backdrop');
   const cylPrevBtn = document.getElementById('proj-cyl-prev');
   const cylNextBtn = document.getElementById('proj-cyl-next');
-  const cylCounter = document.getElementById('proj-cyl-counter');
   const projDrawer = document.getElementById('proj-drawer');
   const cylView = document.getElementById('proj-cyl-view');
   const railFillEl = document.getElementById('proj-rail-fill');
@@ -1818,18 +1859,7 @@
       )
       .join('');
 
-    // Render minimal dot indicators (no numbering)
-    if (cylTabsWrap) {
-      cylTabsWrap.innerHTML = projectsData
-        .map(
-          (p, i) =>
-            `<button class="proj-cyl-tab${i === 0 ? ' active' : ''}" type="button" role="tab" data-cyl-jump="${i}" aria-label="${p.title}" aria-selected="${i === 0}"></button>`
-        )
-        .join('');
-    }
-
     const cylCards = Array.from(cylRing.querySelectorAll('.proj-cyl-card'));
-    const cylTabs = cylTabsWrap ? Array.from(cylTabsWrap.querySelectorAll('.proj-cyl-tab')) : [];
 
     // Reset dynamic motion effects cleanly (used on resize to mobile, reduced-motion, and README open)
     const resetMotionEffects = () => {
@@ -1872,14 +1902,6 @@
 
     const setCylUI = (idx) => {
       activeCyl = ((idx % count) + count) % count;
-      if (cylCounter) {
-        cylCounter.textContent = `${String(activeCyl + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
-      }
-      cylTabs.forEach((t, i) => {
-        const active = i === activeCyl;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
       cylCards.forEach((c, i) => {
         c.classList.toggle('is-front', i === activeCyl);
       });
@@ -2047,18 +2069,24 @@
       scheduleAnimate();
     };
 
-    // Exact hit-test against the two concave SVG border curves in viewBox="0 0 1440 760"
-    // Top:    M 0 110 Q 720 185 1440 110  -> topY(u) = 110 + 150 * u * (1 - u)
-    // Bottom: M 0 650 Q 720 575 1440 650  -> botY(u) = 650 - 150 * u * (1 - u)
+    // Exact hit-test against the two concave SVG border curves inside .proj-stage-backdrop
+    // viewBox="0 0 1440 600":
+    //   Top:    M 0 0   Q 720 72  1440 0   -> topY(u) = 144 * u * (1 - u)
+    //   Bottom: M 0 600 Q 720 528 1440 600 -> botY(u) = 600 - 144 * u * (1 - u)
+    // Cached rect invalidated on scroll/resize to avoid forced layout reflow on pointermove.
+    const hitTargetEl = stageBackdropEl || cylFrame;
+    let cachedStageRect = null;
+    const invalidateStageRect = () => { cachedStageRect = null; };
+    window.addEventListener('scroll', invalidateStageRect, { passive: true });
+    window.addEventListener('resize', invalidateStageRect, { passive: true });
     const isInsideCurvedBorder = (clientX, clientY) => {
-      const r = cylFrame.getBoundingClientRect();
+      const r = cachedStageRect || (cachedStageRect = hitTargetEl.getBoundingClientRect());
       if (r.width <= 0 || r.height <= 0) return false;
       if (clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) return false;
       const u = (clientX - r.left) / r.width;
-      const ny = ((clientY - r.top) / r.height) * 760;
-      const topY = 110 + 150 * u * (1 - u);
-      const botY = 650 - 150 * u * (1 - u);
-      return ny >= topY && ny <= botY;
+      const ny = ((clientY - r.top) / r.height) * 600;
+      const dip = 144 * u * (1 - u);
+      return ny >= dip && ny <= 600 - dip;
     };
 
     // Rotate shortest way around the infinite 360° loop to target card index
@@ -2153,7 +2181,7 @@
         }
         scheduleAnimate();
       }
-    });
+    }, { passive: true });
 
     window.addEventListener('pointerup', () => {
       if (!isDragging) return;
@@ -2384,7 +2412,6 @@
       });
     });
 
-    cylTabs.forEach((tab, i) => tab.addEventListener('click', () => rotateToIndex(i)));
     if (cylPrevBtn) cylPrevBtn.addEventListener('click', () => stepBy(-1));
     if (cylNextBtn) cylNextBtn.addEventListener('click', () => stepBy(1));
 
@@ -2960,783 +2987,6 @@
       a.addEventListener('click', () => activateTab('education'))
     );
     syncHashTab();
-  })();
-
-  // ==================================================================
-  // 01 / About Me — Punch Video + Photorealistic WebGL Emerald Smoke
-  // Volumetric domain-warped fBM billowing energy plume with
-  // backlit self-shadowing, glowing core hotspots & wispy torn edges.
-  // ==================================================================
-  (() => {
-    const aboutSection = document.getElementById('about');
-    const video = document.getElementById('about-video');
-    const runBtn = document.getElementById('about-run-btn');
-    const canvas = document.getElementById('about-burst-canvas');
-    const sigilCanvas = document.getElementById('about-sigil-canvas');
-    const ideWindow = document.getElementById('ide-window');
-    if (!aboutSection || !video || !runBtn || !canvas) return;
-    const sigilCtx = sigilCanvas ? sigilCanvas.getContext('2d') : null;
-
-    // Prepare the short, silent video as the visitor approaches the About section.
-    // Loading/buffering never starts playback: the Run button is the only play trigger.
-    // The clip is intentionally one-shot (no looping).
-    video.autoplay = false;
-    video.loop = false;
-    video.removeAttribute('autoplay');
-    video.removeAttribute('loop');
-    let videoLoadStarted = false;
-    const loadAboutVideo = () => {
-      if (videoLoadStarted) return;
-      const videoSrc = video.dataset.src;
-      if (!videoSrc) return;
-      videoLoadStarted = true;
-      video.preload = 'auto';
-      video.src = videoSrc;
-      video.load();
-    };
-
-    if ('IntersectionObserver' in window) {
-      const videoLoadObserver = new IntersectionObserver((entries, observer) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          loadAboutVideo();
-          observer.disconnect();
-        }
-      }, { rootMargin: '0px 0px', threshold: 0.01 });
-      videoLoadObserver.observe(aboutSection);
-    } else {
-      loadAboutVideo();
-    }
-
-    // Prefetch on intent so the clip is ready the moment the visitor asks for it.
-    runBtn.addEventListener('pointerenter', loadAboutVideo, { passive: true });
-    runBtn.addEventListener('focus', loadAboutVideo, { once: true });
-
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const START_AT = 0.0; // Set to exact seconds timestamp when eyes open
-    const BURST_AT = 5.9;
-    const STOP_AT = 9.5;
-    const WAVE_DUR = 0.88;
-    const FIST_X = 0.47;
-    const FIST_Y = 0.52;
-
-    const createSmokeBurstGL = (el) => {
-      const gl = el.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
-      if (!gl) return null;
-
-      const vertSrc = `
-        attribute vec2 a_pos;
-        void main() {
-          gl_Position = vec4(a_pos, 0.0, 1.0);
-        }
-      `;
-
-      const fragSrc = `
-        precision highp float;
-        uniform vec2 u_res;
-        uniform vec2 u_origin;      // fist origin in WebGL bottom-up pixel coords
-        uniform float u_maxR;       // distance to farthest corner in pixels
-        uniform float u_elapsed;    // seconds since burst started
-        uniform float u_fade;       // lingering fade out to 0 at 9.5s
-        uniform float u_seed;       // per-click random seed
-        uniform float u_reduced;    // 1.0 for prefers-reduced-motion
-
-        float hash(vec2 p) {
-          p = fract(p * vec2(127.1, 311.7));
-          p += dot(p, p + 34.23);
-          return fract(p.x * p.y);
-        }
-
-        // Smooth quintic value noise (zero grid artifacts, buttery smoke folds)
-        float noise(vec2 p) {
-          vec2 i = floor(p);
-          vec2 f = fract(p);
-          vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-          float a = hash(i);
-          float b = hash(i + vec2(1.0, 0.0));
-          float c = hash(i + vec2(0.0, 1.0));
-          float d = hash(i + vec2(1.0, 1.0));
-          return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-        }
-
-        float fbm3(vec2 p) {
-          float v = 0.0;
-          float a = 0.52;
-          mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-          for (int i = 0; i < 3; i++) {
-            v += a * noise(p);
-            p = rot * p * 2.04 + vec2(3.1, 1.7);
-            a *= 0.50;
-          }
-          return v;
-        }
-
-        float fbm5(vec2 p) {
-          float v = 0.0;
-          float a = 0.52;
-          mat2 rot = mat2(0.78, 0.62, -0.62, 0.78);
-          for (int i = 0; i < 5; i++) {
-            v += a * noise(p);
-            p = rot * p * 2.07 + vec2(2.7, 5.3);
-            a *= 0.50;
-          }
-          return v;
-        }
-
-        // Photographic billowing curl-warped smoke density field
-        // Returns vec3(density, secondaryFineWisp, warpMag)
-        vec3 smokeDensity(vec2 uv, float rNorm, float t, float front) {
-          // Advect coordinates outward radially so smoke genuinely ROLLS & BILLOWS out from the fist
-          vec2 dir = length(uv) > 0.0001 ? normalize(uv) : vec2(1.0, 0.0);
-          float advect = rNorm * 0.65 - t * 0.42;
-          vec2 sp = uv * 2.95 + dir * (advect * 0.85) + vec2(u_seed, u_seed * 0.71);
-
-          // Double domain warp creates authentic Hollywood fluid smoke eddies & torn wisps
-          vec2 q = vec2(
-            fbm3(sp + vec2(t * 0.24, -t * 0.16)),
-            fbm3(sp + vec2(5.2, 1.3) + vec2(-t * 0.18, t * 0.22))
-          );
-          vec2 r = vec2(
-            fbm3(sp + 2.35 * q + vec2(1.7, 9.2) + vec2(t * 0.14, -t * 0.19)),
-            fbm3(sp + 2.35 * q + vec2(8.3, 2.8) + vec2(-t * 0.15, t * 0.13))
-          );
-
-          // Main multi-scale smoke density + crisp fine torn-edge wisps
-          float body = fbm5(sp + 2.15 * r);
-          float fine = fbm3(sp * 2.9 + 1.8 * r - vec2(t * 0.35, t * 0.20));
-
-          // Asymmetrical turbulent expanding shockwave envelope (never a circle!)
-          float envNoise = (q.x - 0.5) * 0.34 + (r.y - 0.5) * 0.28;
-          float outerR = rNorm + envNoise * smoothstep(0.04, 0.28, rNorm);
-
-          // Billowing shockfront mask: violent surging wall stretching dramatically across the entire section
-          float leadEdge = 1.0 - smoothstep(front - 0.24, front + 0.05, outerR);
-          // Keep rich billowing green-and-black smoke trailing right across behind the editor (no weak fade-out!)
-          float innerThin = mix(0.46, 1.0, smoothstep(front - 1.15, front - 0.14, outerR));
-          float shape = leadEdge * innerThin;
-
-          // Fierce turbulent shockwave pressure ridge ripping across the leading edge
-          float shockRim = exp(-pow((outerR - (front - 0.035)) / 0.068, 2.0)) * smoothstep(0.02, 0.12, outerR);
-
-          // Carve authentic feathered smoke billows & shredded outer tendrils
-          float d = smoothstep(0.14, 0.80, body * 0.86 + fine * 0.38) * shape;
-          float wisp = smoothstep(0.24, 0.86, fine) * (1.0 - smoothstep(front - 0.55, front + 0.18, outerR));
-
-          return vec3(d, wisp, shockRim);
-        }
-
-        void main() {
-          vec2 p = gl_FragCoord.xy;
-          vec2 dVec = p - u_origin;
-          float maxR = max(u_maxR, 1.0);
-          vec2 uv = dVec / maxR;
-          float rNorm = length(uv);
-          float el = u_elapsed;
-
-          // Reduced motion: calm single radial emerald mist fade (zero billowing/expansion)
-          if (u_reduced > 0.5) {
-            float rampIn = smoothstep(0.0, 0.35, el);
-            float alpha = rampIn * pow(u_fade, 1.35) * 0.32;
-            float glow = exp(-rNorm * rNorm * 2.2) * alpha;
-            vec3 col = mix(vec3(0.09, 0.62, 0.34), vec3(0.88, 1.0, 0.92), exp(-rNorm * rNorm * 7.5) * 0.65);
-            gl_FragColor = vec4(col * glow, glow);
-            return;
-          }
-
-          // Explosive surge: blasts violently out of the fist to swallow the entire section in ~0.88s
-          float waveT = clamp(el / 0.88, 0.0, 1.0);
-          float easeOut = 1.0 - pow(1.0 - waveT, 3.6);
-          float front = mix(0.08, 1.44, easeOut);
-          float t = el * 0.95;
-
-          // Cloud opacity lifecycle: slams in instantly, fills the entire section powerfully, fades by 9.5s
-          float swellIn = smoothstep(0.0, 0.09, el);
-          float cloudFade = pow(u_fade, 1.18);
-          float envelopeAlpha = swellIn * cloudFade;
-
-          // Sample main volumetric smoke density + 1 light-direction tap for realistic 3D self-shadowing!
-          vec3 sm = smokeDensity(uv, rNorm, t, front);
-          float dens = sm.x;
-          float wisp = sm.y;
-          float shockRim = sm.z * (1.0 - smoothstep(0.82, 1.95, el));
-
-          vec2 toOrigin = rNorm > 0.001 ? normalize(uv) : vec2(1.0, 0.0);
-          vec3 smLit = smokeDensity(uv - toOrigin * 0.055, max(0.0, rNorm - 0.055), t, front);
-          // Beer-Lambert-style backlit scattering: inner facing folds blaze bright green, outer folds hold deep emerald-black depth
-          float shadowDiff = clamp(smLit.x - dens, -0.45, 0.65);
-          float scatter = exp(-max(0.0, shadowDiff) * 3.1);
-          float forwardRim = clamp((1.0 - dens) * 0.68 + wisp * 0.58, 0.0, 1.0);
-
-          // High-contrast GREEN & BLACK billowing smoke palette (zero washed-out milky fog):
-          vec3 abyssBlack = vec3(0.004, 0.022, 0.012);  // heavy dark obsidian-green smoke folds
-          vec3 darkJade = vec3(0.014, 0.175, 0.082);    // deep rich forest-black shadow core
-          vec3 toxicEmerald = vec3(0.05, 0.72, 0.34);   // punchy saturated Doom green body
-          vec3 brightMint = vec3(0.18, 0.96, 0.64);     // #2EF0A0 lit billowing ridges
-          vec3 hotLime = vec3(0.50, 1.0, 0.62);         // fierce backlit vapor rim
-          vec3 coreWhite = vec3(0.95, 1.0, 0.91);       // incandescent flash hotspot
-
-          // Carve deep BLACK folds between blazing glowing green ridges
-          float contrastDens = smoothstep(0.10, 0.88, dens);
-          float litBand = smoothstep(0.20, 0.84, scatter * (0.50 + 0.50 * forwardRim));
-          vec3 smokeCol = mix(abyssBlack, darkJade, smoothstep(0.06, 0.58, contrastDens));
-          smokeCol = mix(smokeCol, toxicEmerald, litBand * (0.55 + 0.45 * wisp));
-          smokeCol = mix(smokeCol, brightMint, clamp(smoothstep(0.36, 0.92, wisp * scatter) * 0.92, 0.0, 0.98));
-          smokeCol = mix(smokeCol, hotLime, clamp(smoothstep(0.55, 0.96, wisp * scatter * (1.18 - contrastDens * 0.40)) * 0.78, 0.0, 0.82));
-
-          // Tearing incandescent shockwave wall blazing right across the full width of the page!
-          vec3 rimCol = mix(brightMint, hotLime, 0.45) * shockRim * 1.45
-                      + coreWhite * pow(shockRim, 2.4) * 0.85;
-
-          // Glowing incandescent energy pocket burning inside the churning green-black cloud
-          vec2 pocketPos = vec2(0.06, -0.02) + toOrigin * (0.04 + easeOut * 0.24);
-          float pDist = length(uv - pocketPos);
-          float pocketGlow = exp(-pDist * pDist * mix(22.0, 8.5, waveT)) * (1.0 - smoothstep(0.50, 2.4, el)) * (0.62 + 0.38 * scatter);
-          smokeCol += mix(brightMint, coreWhite, 0.72) * pocketGlow * 1.18;
-
-          // Strong soft incandescent fist flash (ONE flash only, peaks smoothly, no strobing, no solid white screen)
-          float flash = 0.0;
-          if (el < 0.48) {
-            float ft = el / 0.48;
-            float fAmp = sin(min(1.0, ft / 0.12) * 1.5708) * pow(1.0 - ft, 1.9);
-            flash = exp(-rNorm * rNorm * mix(26.0, 3.6, ft)) * fAmp * 1.0;
-          }
-
-          // Energetic floating emerald sparks sweeping all the way past the right edge of the terminal
-          float moteN = noise(uv * 30.0 - toOrigin * (el * 2.8) + vec2(u_seed * 2.1, -el * 0.52));
-          float motes = smoothstep(0.80, 0.91, moteN) * (wisp * 0.85 + shockRim * 0.65) * (1.0 - smoothstep(1.0, 3.3, el)) * envelopeAlpha;
-
-          // Full-section glowing emerald aura lingering across the whole background (fades to 0 by 9.5s)
-          float ambient = exp(-rNorm * rNorm * 0.72) * swellIn * pow(u_fade, 1.38) * 0.28;
-
-          // Dense forceful smoke alpha covering the whole section cleanly behind text & video
-          float smokeAlpha = clamp((dens * 1.05 + wisp * 0.36 + shockRim * 0.72) * envelopeAlpha, 0.0, 0.96);
-
-          vec3 baseCol = mix(toxicEmerald, brightMint, 0.6) * ambient
-                       + mix(hotLime, coreWhite, 0.68) * flash
-                       + mix(brightMint, coreWhite, 0.60) * motes * 1.25
-                       + rimCol;
-          float baseA = clamp(ambient + flash + motes + shockRim * 0.85, 0.0, 1.0);
-
-          // Combine volumetric green-black smoke cloud + tearing shockwave wall + core flash (strictly premultiplied alpha)
-          float outA = clamp(smokeAlpha + baseA * (1.0 - smokeAlpha * 0.5), 0.0, 1.0);
-          vec3 outRgb = smokeCol * smokeAlpha + rimCol * (0.78 + 0.22 * smokeAlpha) + baseCol * (1.0 - smokeAlpha * 0.58);
-          outRgb += mix(hotLime, coreWhite, 0.76) * flash * 0.48 * smokeAlpha;
-          outRgb = min(outRgb, vec3(outA));
-
-          gl_FragColor = vec4(outRgb, outA);
-        }
-      `;
-
-      const compile = (type, src) => {
-        const sh = gl.createShader(type);
-        gl.shaderSource(sh, src);
-        gl.compileShader(sh);
-        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-          gl.deleteShader(sh);
-          return null;
-        }
-        return sh;
-      };
-
-      const vs = compile(gl.VERTEX_SHADER, vertSrc);
-      const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
-      if (!vs || !fs) return null;
-
-      const prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        gl.deleteProgram(prog);
-        return null;
-      }
-
-      const buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-
-      const aPos = gl.getAttribLocation(prog, 'a_pos');
-      const uRes = gl.getUniformLocation(prog, 'u_res');
-      const uOrigin = gl.getUniformLocation(prog, 'u_origin');
-      const uMaxR = gl.getUniformLocation(prog, 'u_maxR');
-      const uElapsed = gl.getUniformLocation(prog, 'u_elapsed');
-      const uFade = gl.getUniformLocation(prog, 'u_fade');
-      const uSeed = gl.getUniformLocation(prog, 'u_seed');
-      const uReduced = gl.getUniformLocation(prog, 'u_reduced');
-
-      const clear = () => {
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-      };
-
-      const draw = (w, h, oxPx, oyPx, maxRPx, elapsed, fade, seed, reduced) => {
-        gl.viewport(0, 0, w, h);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.enableVertexAttribArray(aPos);
-        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-        gl.uniform2f(uRes, w, h);
-        gl.uniform2f(uOrigin, oxPx, h - oyPx);
-        gl.uniform1f(uMaxR, maxRPx);
-        gl.uniform1f(uElapsed, elapsed);
-        gl.uniform1f(uFade, fade);
-        gl.uniform1f(uSeed, seed);
-        gl.uniform1f(uReduced, reduced ? 1.0 : 0.0);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      };
-
-      return { clear, draw };
-    };
-
-    const glSmoke = createSmokeBurstGL(canvas);
-    const ctx2d = glSmoke ? null : canvas.getContext('2d');
-    if (!glSmoke && !ctx2d) return;
-
-    let playing = false;
-    let burstTriggered = false;
-    let burstStartMs = 0;
-    let burstSeed = 0;
-    let rafId = 0;
-    let secW = 1;
-    let secH = 1;
-    let scale = 1;
-
-    const setEditorGlow = (val) => {
-      if (!ideWindow) return;
-      ideWindow.style.setProperty('--ide-glow', Math.max(0, Math.min(1, val)).toFixed(3));
-    };
-
-    let sigilDpr = 1;
-
-    // Slightly soft internal resolution (<= 1.0 DPR) makes volumetric smoke silky & 60fps everywhere
-    const resizeCanvas = () => {
-      const rect = aboutSection.getBoundingClientRect();
-      secW = Math.max(1, rect.width);
-      secH = Math.max(1, rect.height);
-      scale = glSmoke ? Math.min(1.0, Math.max(0.75, 960 / secW)) : Math.min(window.devicePixelRatio || 1, 1.5);
-      const cw = Math.max(1, Math.round(secW * scale));
-      const ch = Math.max(1, Math.round(secH * scale));
-      if (canvas.width !== cw || canvas.height !== ch) {
-        canvas.width = cw;
-        canvas.height = ch;
-      }
-      if (ctx2d) ctx2d.setTransform(scale, 0, 0, scale, 0, 0);
-
-      if (sigilCanvas && sigilCtx) {
-        sigilDpr = Math.min(window.devicePixelRatio || 1, 2);
-        const sw = Math.max(1, Math.round(secW * sigilDpr));
-        const sh = Math.max(1, Math.round(secH * sigilDpr));
-        if (sigilCanvas.width !== sw || sigilCanvas.height !== sh) {
-          sigilCanvas.width = sw;
-          sigilCanvas.height = sh;
-        }
-        sigilCtx.setTransform(sigilDpr, 0, 0, sigilDpr, 0, 0);
-      }
-    };
-
-    // Sharp forged-light Doctor Doom spell mandala rendered cleanly INSIDE the swirling green-black smoke
-    const SPELL_RUNES = [
-      [[0, -1], [0, 1], [0, -0.78], [0.58, -0.22], [0, 0.28]],
-      [[0, -1], [0, 1], [0, -0.88], [0.55, -0.4], [0, 0.02], [0.62, 0.9]],
-      [[0, -1], [0, 1], [-0.55, -0.55], [0, 0.05], [0.55, -0.55]],
-      [[-0.55, -0.78], [0.55, -0.78], [0, 0.9], [-0.55, -0.78]],
-      [[0, -1], [0.6, 0], [0, 1], [-0.6, 0], [0, -1], [0, 1]],
-      [[-0.5, -1], [0.5, 0], [-0.5, 1], [0.5, -1], [0.5, 1]],
-      [[0, -1], [0.58, -0.35], [0, 0.22], [-0.58, -0.35], [0, -1], [0, 1]],
-      [[-0.52, -1], [-0.52, 1], [-0.52, -0.08], [0.52, -0.08], [0.52, -1], [0.52, 1]]
-    ];
-
-    const tracePoly = (c, sides, r, rot) => {
-      c.beginPath();
-      for (let i = 0; i <= sides; i++) {
-        const a = rot + (i / sides) * Math.PI * 2;
-        const x = Math.cos(a) * r;
-        const y = Math.sin(a) * r;
-        if (i === 0) c.moveTo(x, y);
-        else c.lineTo(x, y);
-      }
-      c.closePath();
-    };
-
-    const drawDoomSpellSymbol = (ox, oy, maxR, elapsed, fadeOut, reduced) => {
-      if (!sigilCtx) return;
-      const c = sigilCtx;
-      c.clearRect(0, 0, secW, secH);
-      if (reduced || elapsed > 2.95) return;
-
-      const enter = Math.min(1, elapsed / 0.14);
-      const easeOut = 1 - Math.pow(1 - Math.min(1, elapsed / 0.72), 3.1);
-      const exit = Math.pow(Math.max(0, 1 - Math.max(0, elapsed - 0.95) / 2.0), 1.45);
-      const alpha = enter * exit * Math.pow(fadeOut, 0.65);
-      if (alpha < 0.01) return;
-
-      const R = Math.min(maxR * 0.40, 290) * (0.20 + easeOut * 0.96);
-      const rotCW = elapsed * 0.36;
-      const rotCCW = -elapsed * 0.50;
-
-      c.save();
-      c.translate(ox, oy);
-      c.globalCompositeOperation = 'lighter';
-      c.lineCap = 'round';
-      c.lineJoin = 'round';
-
-      // Full-section radiating emerald lightning arcs blasting right past the editor window!
-      if (elapsed < 1.25) {
-        const boltWave = Math.min(1, elapsed / WAVE_DUR);
-        const boltReach = maxR * 1.05 * (1 - Math.pow(1 - boltWave, 3.0));
-        const boltAlpha = Math.pow(Math.max(0, 1 - elapsed / 1.25), 1.38) * fadeOut;
-        if (boltAlpha > 0.02) {
-          const boltCount = 14;
-          for (let b = 0; b < boltCount; b++) {
-            const ang = (b / boltCount) * Math.PI * 2 + Math.sin(burstSeed + b * 2.1) * 0.24;
-            const cosA = Math.cos(ang);
-            const sinA = Math.sin(ang);
-            const px = -sinA;
-            const py = cosA;
-            const segs = 9;
-            const traceArc = () => {
-              c.beginPath();
-              c.moveTo(0, 0);
-              for (let s = 1; s <= segs; s++) {
-                const frac = s / segs;
-                const d = frac * boltReach * (0.68 + 0.34 * Math.abs(Math.sin(burstSeed + b * 1.7)));
-                const jag = Math.sin(b * 5.3 + s * 4.1 + burstSeed * 2.0) * d * 0.13 * (1 - Math.abs(frac - 0.5));
-                c.lineTo(cosA * d + px * jag, sinA * d + py * jag);
-              }
-            };
-            traceArc();
-            c.strokeStyle = `rgba(16, 200, 112, ${(boltAlpha * 0.42).toFixed(3)})`;
-            c.lineWidth = 7.5;
-            c.stroke();
-            traceArc();
-            c.strokeStyle = `rgba(46, 240, 160, ${(boltAlpha * 0.85).toFixed(3)})`;
-            c.lineWidth = 2.6;
-            c.stroke();
-            traceArc();
-            c.strokeStyle = `rgba(240, 255, 249, ${(boltAlpha * 0.92).toFixed(3)})`;
-            c.lineWidth = 0.95;
-            c.stroke();
-          }
-        }
-      }
-
-      // Soft forged-emerald halo behind the spell circle
-      const halo = c.createRadialGradient(0, 0, R * 0.15, 0, 0, R * 1.32);
-      halo.addColorStop(0, `rgba(46, 240, 160, ${(alpha * 0.32).toFixed(3)})`);
-      halo.addColorStop(0.55, `rgba(14, 150, 82, ${(alpha * 0.22).toFixed(3)})`);
-      halo.addColorStop(1, 'rgba(14, 150, 82, 0)');
-      c.fillStyle = halo;
-      c.beginPath();
-      c.arc(0, 0, R * 1.32, 0, Math.PI * 2);
-      c.fill();
-
-      // 1) Outer forged rune ring (rotates CW)
-      c.save();
-      c.rotate(rotCW);
-
-      // Thick emerald glow band
-      c.beginPath();
-      c.arc(0, 0, R, 0, Math.PI * 2);
-      c.strokeStyle = `rgba(46, 240, 160, ${(alpha * 0.42).toFixed(3)})`;
-      c.lineWidth = 10;
-      c.stroke();
-
-      // Outer & inner razor borders
-      c.beginPath();
-      c.arc(0, 0, R * 1.04, 0, Math.PI * 2);
-      c.strokeStyle = `rgba(220, 255, 238, ${(alpha * 0.78).toFixed(3)})`;
-      c.lineWidth = 1.6;
-      c.stroke();
-
-      c.beginPath();
-      c.arc(0, 0, R * 0.87, 0, Math.PI * 2);
-      c.strokeStyle = `rgba(46, 240, 160, ${(alpha * 0.85).toFixed(3)})`;
-      c.lineWidth = 1.8;
-      c.stroke();
-
-      // 16 glowing orbital occult runes carved inside the band
-      const gR = R * 0.955;
-      const gS = Math.max(4.5, R * 0.056);
-      for (let i = 0; i < 16; i++) {
-        const glyph = SPELL_RUNES[i % SPELL_RUNES.length];
-        c.save();
-        c.rotate((i / 16) * Math.PI * 2);
-        c.translate(0, -gR);
-        c.beginPath();
-        for (let k = 0; k < glyph.length; k++) {
-          const [gx, gy] = glyph[k];
-          if (k === 0) c.moveTo(gx * gS, gy * gS);
-          else c.lineTo(gx * gS, gy * gS);
-        }
-        c.strokeStyle = `rgba(46, 240, 160, ${(alpha * 0.72).toFixed(3)})`;
-        c.lineWidth = 3.2;
-        c.stroke();
-        c.strokeStyle = `rgba(238, 255, 247, ${(alpha * 0.95).toFixed(3)})`;
-        c.lineWidth = 1.1;
-        c.stroke();
-        c.restore();
-      }
-      c.restore();
-
-      // 2) Counter-rotating mystic ward: segmented arcs + compass ticks + interlocking octagram
-      c.save();
-      c.rotate(rotCCW);
-
-      const midR = R * 0.77;
-      for (let s = 0; s < 4; s++) {
-        const sa = s * (Math.PI / 2) + 0.16;
-        const ea = sa + (Math.PI / 2) - 0.32;
-        c.beginPath();
-        c.arc(0, 0, midR, sa, ea);
-        c.strokeStyle = `rgba(46, 240, 160, ${(alpha * 0.55).toFixed(3)})`;
-        c.lineWidth = 5.2;
-        c.stroke();
-        c.strokeStyle = `rgba(232, 255, 244, ${(alpha * 0.85).toFixed(3)})`;
-        c.lineWidth = 1.4;
-        c.stroke();
-      }
-
-      for (let t = 0; t < 24; t++) {
-        const ta = (t / 24) * Math.PI * 2;
-        const major = t % 3 === 0;
-        const r0 = midR * (major ? 0.88 : 0.935);
-        const r1 = midR * (major ? 1.07 : 1.03);
-        c.beginPath();
-        c.moveTo(Math.cos(ta) * r0, Math.sin(ta) * r0);
-        c.lineTo(Math.cos(ta) * r1, Math.sin(ta) * r1);
-        c.strokeStyle = major
-          ? `rgba(235, 255, 245, ${(alpha * 0.88).toFixed(3)})`
-          : `rgba(46, 240, 160, ${(alpha * 0.62).toFixed(3)})`;
-        c.lineWidth = major ? 1.5 : 0.95;
-        c.stroke();
-      }
-
-      // Interlocking beveled octagram (2 rotated glowing squares)
-      const sqR = R * 0.68;
-      for (let k = 0; k < 2; k++) {
-        tracePoly(c, 4, sqR, k * (Math.PI / 4));
-        c.strokeStyle = `rgba(18, 200, 120, ${(alpha * 0.45).toFixed(3)})`;
-        c.lineWidth = 7.5;
-        c.stroke();
-        c.strokeStyle = `rgba(46, 240, 160, ${(alpha * 0.82).toFixed(3)})`;
-        c.lineWidth = 2.6;
-        c.stroke();
-        c.strokeStyle = `rgba(240, 255, 249, ${(alpha * 0.92).toFixed(3)})`;
-        c.lineWidth = 1.1;
-        c.stroke();
-      }
-      c.restore();
-
-      // 3) Inner sacred hexagram + blazing core ring right on the fist
-      c.save();
-      c.rotate(rotCW * 1.45);
-      const triR = R * 0.45;
-      for (let k = 0; k < 2; k++) {
-        tracePoly(c, 3, triR, k * (Math.PI / 3));
-        c.strokeStyle = `rgba(46, 240, 160, ${(alpha * 0.70).toFixed(3)})`;
-        c.lineWidth = 4.2;
-        c.stroke();
-        c.strokeStyle = `rgba(240, 255, 249, ${(alpha * 0.92).toFixed(3)})`;
-        c.lineWidth = 1.15;
-        c.stroke();
-      }
-      // 6 pinpoint vertex flares
-      for (let v = 0; v < 6; v++) {
-        const va = (v / 6) * Math.PI * 2;
-        const vx = Math.cos(va) * triR;
-        const vy = Math.sin(va) * triR;
-        const vg = c.createRadialGradient(vx, vy, 0, vx, vy, R * 0.085);
-        vg.addColorStop(0, `rgba(242, 255, 248, ${(alpha * 0.88).toFixed(3)})`);
-        vg.addColorStop(0.35, `rgba(46, 240, 160, ${(alpha * 0.55).toFixed(3)})`);
-        vg.addColorStop(1, 'rgba(46, 240, 160, 0)');
-        c.fillStyle = vg;
-        c.beginPath();
-        c.arc(vx, vy, R * 0.085, 0, Math.PI * 2);
-        c.fill();
-      }
-
-      c.beginPath();
-      c.arc(0, 0, R * 0.21, 0, Math.PI * 2);
-      c.strokeStyle = `rgba(240, 255, 249, ${(alpha * 0.92).toFixed(3)})`;
-      c.lineWidth = 2.0;
-      c.stroke();
-      c.restore();
-
-      c.restore();
-    };
-
-    const getOrigin = () => {
-      const sRect = aboutSection.getBoundingClientRect();
-      const vRect = video.getBoundingClientRect();
-      const ox = (vRect.left - sRect.left) + vRect.width * FIST_X;
-      const oy = (vRect.top - sRect.top) + vRect.height * FIST_Y;
-      const maxR = Math.max(
-        Math.hypot(ox, oy),
-        Math.hypot(sRect.width - ox, oy),
-        Math.hypot(ox, sRect.height - oy),
-        Math.hypot(sRect.width - ox, sRect.height - oy)
-      ) * 1.05;
-      return { ox, oy, maxR, sRect };
-    };
-
-    const getEditorDist = (ox, oy, sRect) => {
-      if (!ideWindow) return Infinity;
-      const r = ideWindow.getBoundingClientRect();
-      const nx = Math.max(r.left - sRect.left, Math.min(ox, r.right - sRect.left));
-      const ny = Math.max(r.top - sRect.top, Math.min(oy, r.bottom - sRect.top));
-      return Math.hypot(nx - ox, ny - oy);
-    };
-
-    const clearBurst = () => {
-      if (glSmoke) glSmoke.clear();
-      else if (ctx2d) ctx2d.clearRect(0, 0, secW, secH);
-      if (sigilCtx) sigilCtx.clearRect(0, 0, secW, secH);
-    };
-
-    const renderFrame = (elapsed, videoTime) => {
-      const { ox, oy, maxR, sRect } = getOrigin();
-      const totalAfter = Math.max(0.1, STOP_AT - BURST_AT);
-      const fadeOut = Math.max(0, Math.min(1, (STOP_AT - videoTime) / totalAfter));
-      const reduced = reducedMotionQuery.matches;
-
-      if (glSmoke) {
-        glSmoke.draw(
-          canvas.width,
-          canvas.height,
-          ox * scale,
-          oy * scale,
-          maxR * scale,
-          elapsed,
-          fadeOut,
-          burstSeed,
-          reduced
-        );
-      } else if (ctx2d) {
-        ctx2d.clearRect(0, 0, secW, secH);
-        const alpha = Math.min(1, elapsed / 0.28) * Math.pow(fadeOut, 1.35) * 0.34;
-        const g = ctx2d.createRadialGradient(ox, oy, 8, ox, oy, maxR * 0.9);
-        g.addColorStop(0, `rgba(232, 255, 245, ${(alpha * 0.85).toFixed(3)})`);
-        g.addColorStop(0.35, `rgba(46, 240, 160, ${alpha.toFixed(3)})`);
-        g.addColorStop(1, 'rgba(46, 240, 160, 0)');
-        ctx2d.fillStyle = g;
-        ctx2d.fillRect(0, 0, secW, secH);
-      }
-
-      // Layer the forged Doctor Doom spell mandala right on top of the green-black smoke
-      drawDoomSpellSymbol(ox, oy, maxR, elapsed, fadeOut, reduced);
-
-      if (reduced) {
-        setEditorGlow(Math.min(1, elapsed / 0.35) * Math.pow(fadeOut, 1.35) * 0.55);
-      } else {
-        const waveT = Math.min(1, elapsed / WAVE_DUR);
-        const currentR = (1 - Math.pow(1 - waveT, 3.6)) * maxR * 1.38;
-        const edDist = getEditorDist(ox, oy, sRect);
-        if (currentR >= edDist) {
-          const hitProg = Math.min(1, (currentR - edDist) / Math.max(80, maxR * 0.24));
-          const surge = Math.sin(hitProg * Math.PI * 0.5);
-          const settle = 0.34 + 0.66 * Math.exp(-Math.max(0, elapsed - 0.5) * 1.35);
-          setEditorGlow(surge * settle * Math.pow(fadeOut, 1.15));
-        } else {
-          setEditorGlow(0);
-        }
-      }
-    };
-
-    const resetClip = () => {
-      playing = false;
-      burstTriggered = false;
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      video.pause();
-      try {
-        video.currentTime = START_AT;
-      } catch {
-        // Ignore seek errors before metadata is ready
-      }
-      clearBurst();
-      setEditorGlow(0);
-      runBtn.disabled = false;
-      runBtn.setAttribute('aria-busy', 'false');
-    };
-
-    const tick = (now) => {
-      if (!playing) return;
-      const vt = video.currentTime;
-
-      if (vt >= STOP_AT || video.ended) {
-        resetClip();
-        return;
-      }
-
-      if (vt >= BURST_AT && !burstTriggered) {
-        burstTriggered = true;
-        burstStartMs = now;
-        burstSeed = Math.random() * 14.0;
-        resizeCanvas();
-      }
-
-      if (burstTriggered) {
-        const elapsed = Math.max(0, (now - burstStartMs) / 1000);
-        renderFrame(elapsed, vt);
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const primeFirstFrame = () => {
-      if (!playing && video.readyState >= 1) {
-        try {
-          video.currentTime = START_AT === 0 ? 0.001 : START_AT;
-        } catch {
-          // Ignore if seek isn't ready yet
-        }
-      }
-    };
-    video.addEventListener('loadedmetadata', primeFirstFrame, { once: true });
-    if (video.readyState >= 1) primeFirstFrame();
-
-    video.addEventListener('ended', () => {
-      if (playing) resetClip();
-    });
-
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      if (playing && burstTriggered) {
-        renderFrame(Math.max(0, (performance.now() - burstStartMs) / 1000), video.currentTime);
-      }
-    }, { passive: true });
-
-    resizeCanvas();
-
-    runBtn.addEventListener('click', () => {
-      if (playing) return;
-      // Playback is user-initiated only. Loading the source above never calls play().
-      // Covers clicks made before the preload observer has fired.
-      loadAboutVideo();
-      playing = true;
-      burstTriggered = false;
-      runBtn.disabled = true;
-      runBtn.setAttribute('aria-busy', 'true');
-      setEditorGlow(0);
-      clearBurst();
-      resizeCanvas();
-      try {
-        video.currentTime = START_AT;
-      } catch {
-        // Ignore if metadata hasn't finished yet
-      }
-      const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          resetClip();
-          showToast('Unable to play me.mp4');
-        });
-      }
-      rafId = requestAnimationFrame(tick);
-    });
   })();
 
   // Ensure initial chrome contrast state matches scroll position on load

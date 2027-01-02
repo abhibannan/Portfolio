@@ -54,7 +54,7 @@ Whenever adding a new achievement, ranking, hackathon, or certification card:
 - Bump `?v=` on `achievements-app/achievements.css` and `achievements-app/achievements.js` in `index.html` after editing.
 
 ### Experience (`index.html` `#experience` + `styles.css`)
-- Pure flat pitch-black (`#000000`) background (no splashes, no noise gradient).
+- Deep black (`#020305`) with a reversed diagonal heavily grained Orange (`#EC6A26`) → white core → Cobalt (`#2350D8`) ribbon (`.exp-bg` + `.exp-ribbon--*` + `.exp-grain`), mirroring About's opposite diagonal.
 - Alternating Cream cotton-paper (`#f1eee5`) & deep Cobalt (`#1f48c4`) cards with crisp ink and solid offset screenprint shadows (`7px 7px 0`) — NO dark-on-dark SaaS boxes, NO pills, NO glowing nodes.
 - Chronological compact 2-column horizontal split cards beside the live scroll-driven blue/orange timeline rail (free scrolling inside `#experience`, never snaps back to its top).
 - Left column: date + unboxed category word (`Education` / `Internship` / `Freelance`) ONLY (no big stat block before the title).

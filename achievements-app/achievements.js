@@ -376,8 +376,19 @@
           { threshold: 0.42 }
         );
         obs.observe(section);
+
+        // Continuously pause drifting background mesh whenever #achievements scrolls off-screen
+        const bgObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              section.classList.toggle('av-bg-active', e.isIntersecting);
+            });
+          },
+          { rootMargin: '120px 0px 120px 0px', threshold: 0 }
+        );
+        bgObs.observe(section);
       } else {
-        section.classList.add('av-on');
+        section.classList.add('av-on', 'av-bg-active');
         requestAnimationFrame(() => paintSlots());
         startIfWaiting();
       }
@@ -739,7 +750,14 @@
     }
   }, true);
 
-  window.addEventListener('resize', paintSlots);
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      paintSlots();
+    });
+  }, { passive: true });
   syncDrumUI();
   paintSlots();
 

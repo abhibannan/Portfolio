@@ -79,8 +79,8 @@
   background-size: 200px 200px;
 }
 
-#achievements.av-on .av-bg::before,
-#achievements.av-on .av-bg::after {
+#achievements.av-bg-active .av-bg::before,
+#achievements.av-bg-active .av-bg::after {
   animation-play-state: running;
 }
 
