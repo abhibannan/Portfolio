@@ -32,7 +32,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=191" />
+  <link rel="stylesheet" href="styles.css?v=211" />
   <noscript>
     <style>
       .preloader { display: none !important; }
@@ -756,9 +756,10 @@
     <section class="section exp-section" id="experience">
       <div class="container exp-container">
         <div class="exp-sticky-head">
-          <div>
-            <h2>Experience</h2>
-          </div>
+          <h2 class="exp-title" aria-label="Experience">
+            <span class="exp-title-lead" aria-hidden="true">E</span><span class="exp-title-mask" aria-hidden="true"><span class="exp-title-tail">xperience</span></span>
+          </h2>
+          <span class="exp-head-range" aria-hidden="true">2024 &mdash; 2028</span>
         </div>
 
         <div class="exp-timeline" id="exp-timeline" role="list" aria-label="Experience timeline">
@@ -842,18 +843,130 @@
         <div class="section-head">
           <span class="section-index">04 / Achievements</span>
           <h2>Achievements &amp; Certifications</h2>
-          <p>Bootcamps, courses, and hackathons completed.</p>
+          <p>200+ LeetCode problems solved, top 10 in Smart Interviews, plus certifications from bootcamps, NPTEL, and Udemy.</p>
         </div>
 
-        <article class="card reveal">
-          <ul class="bullet-list achievements-list">
-            <li><strong>Certificate of Merit</strong> — 5-Day LLM Bootcamp, Geethanjali College of Engineering and
-              Technology</li>
-            <li><strong>Programming for Problem Solving</strong> — NPTEL</li>
-            <li><strong>100 Days Python Bootcamp</strong> — Udemy</li>
-            <li><strong>Hackathons</strong> — Participated in Nexovate (GCTC) and VNR Design-a-thon</li>
-          </ul>
-        </article>
+        <div class="ach-wall">
+          <article class="ach-record ach-record--blue reveal">
+            <div class="ach-stamp">
+              <span class="ach-stamp-num">01</span>
+            </div>
+            <div class="ach-exhibit">
+              <div class="ach-ex-head">
+                <span class="ach-cat">Coding</span>
+                <span class="ach-seal">LC</span>
+              </div>
+              <div class="ach-ex-title-row">
+                <h3 class="ach-ex-title">LeetCode</h3>
+                <span class="ach-ex-stat">200+</span>
+              </div>
+              <p class="ach-ex-desc">
+                Problems solved across arrays, strings, hashing, and dynamic programming, with a steady daily practice routine.
+              </p>
+              <div class="ach-ex-foot">
+                <span class="meta-date">leetcode.com/u/abhilashbannan</span>
+                <ul class="tag-list tag-list-muted">
+                  <li>Arrays</li>
+                  <li>Strings</li>
+                  <li>Hashing</li>
+                  <li>DP</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="ach-record ach-record--blue reveal">
+            <div class="ach-stamp">
+              <span class="ach-stamp-num">02</span>
+            </div>
+            <div class="ach-exhibit">
+              <div class="ach-ex-head">
+                <span class="ach-cat">Assessment</span>
+                <span class="ach-seal">SI</span>
+              </div>
+              <div class="ach-ex-title-row">
+                <h3 class="ach-ex-title">Smart Interviews</h3>
+                <span class="ach-ex-stat">Top 10</span>
+              </div>
+              <p class="ach-ex-desc">
+                Ranked in the top 10 of the Smart Interviews coding assessment, placed against other practitioners.
+              </p>
+              <div class="ach-ex-foot">
+                <span class="meta-date">Coding assessment</span>
+                <span class="meta-date">Placement</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ach-record ach-record--amber reveal">
+            <div class="ach-stamp">
+              <span class="ach-stamp-num">03</span>
+            </div>
+            <div class="ach-exhibit">
+              <div class="ach-ex-head">
+                <span class="ach-cat">Certification</span>
+                <span class="ach-seal">CoM</span>
+              </div>
+              <div class="ach-ex-title-row">
+                <h3 class="ach-ex-title">Certificate of Merit</h3>
+              </div>
+              <p class="ach-ex-issuer">5-Day LLM Bootcamp &middot; Geethanjali College of Engineering and Technology</p>
+              <p class="ach-ex-desc">
+                Earned a Certificate of Merit at the 5-Day LLM Bootcamp at Geethanjali College of Engineering and Technology.
+              </p>
+              <div class="ach-ex-foot">
+                <span class="meta-date">Bootcamp</span>
+                <span class="meta-date">Merit</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ach-record ach-record--amber reveal">
+            <div class="ach-stamp">
+              <span class="ach-stamp-num">04</span>
+            </div>
+            <div class="ach-exhibit">
+              <div class="ach-ex-head">
+                <span class="ach-cat">Certification</span>
+                <span class="ach-seal">PPS</span>
+              </div>
+              <div class="ach-ex-title-row">
+                <h3 class="ach-ex-title">Programming for Problem Solving</h3>
+              </div>
+              <p class="ach-ex-issuer">NPTEL</p>
+              <p class="ach-ex-desc">
+                Completed the Programming for Problem Solving coursework and assessment through NPTEL.
+              </p>
+              <div class="ach-ex-foot">
+                <span class="meta-date">NPTEL</span>
+                <span class="meta-date">Course</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ach-record ach-record--amber reveal">
+            <div class="ach-stamp">
+              <span class="ach-stamp-num">05</span>
+            </div>
+            <div class="ach-exhibit">
+              <div class="ach-ex-head">
+                <span class="ach-cat">Certification</span>
+                <span class="ach-seal">PYB</span>
+              </div>
+              <div class="ach-ex-title-row">
+                <h3 class="ach-ex-title">100 Days Python Bootcamp</h3>
+              </div>
+              <p class="ach-ex-issuer">Udemy</p>
+              <p class="ach-ex-desc">
+                Completed the 100 Days Python Bootcamp on Udemy.
+              </p>
+              <div class="ach-ex-foot">
+                <span class="meta-date">Udemy</span>
+                <span class="meta-date">Bootcamp</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -911,8 +1024,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=191"></script>
-  <script src="splash/splash.js?v=186"></script>
+  <script src="script.js?v=208"></script>
+  <link rel="stylesheet" href="achievements-app/achievements.css?v=220">
+  <script src="achievements-app/achievements.js?v=220" defer></script>
 </body>
 
 </html>

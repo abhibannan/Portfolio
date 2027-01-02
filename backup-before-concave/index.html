@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Abhilash Bannan — Computer Science undergraduate focused on full-stack development, LLM integration, and application security." />
+  <title>Abhilash Bannan | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=31" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      // Prepare zero-flash intro state only when landing at top and motion is allowed
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const atTop = !window.location.hash || window.location.hash === '#top';
+      if (!reduceMotion && atTop) {
+        document.documentElement.setAttribute('data-intro', 'pending');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Abhilash Bannan home">AB<span class="brand-dot" aria-hidden="true">.</span></a>
+
+      <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#about-skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon-open" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="7" y2="7"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="17" y2="17"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <!-- 00 / Hero — Professional Software Engineering Landing Page -->
+    <section class="hero" id="top">
+      <div class="container hero-shell">
+        <!-- Subtle top metadata bar -->
+        <div class="hero-meta-bar">
+          <span class="hero-meta">PORTFOLIO &middot; 2026</span>
+          <span class="hero-meta">SOFTWARE ENGINEERING</span>
+        </div>
+
+        <!-- Symmetrical three-column composition -->
+        <div class="hero-stage">
+          <!-- LEFT: Name -->
+          <div class="hero-col hero-left">
+            <h1 class="hero-name" id="hero-name">
+              <span>Abhilash</span>
+              <span>Bannan</span>
+            </h1>
+          </div>
+
+          <!-- CENTER: Clean Central Portrait -->
+          <figure class="hero-portrait-wrap" id="hero-portrait">
+            <div class="hero-portrait-frame">
+              <img
+                src="profile.jpg"
+                alt="Abhilash Bannan"
+                class="hero-photo"
+                id="hero-photo"
+                decoding="async"
+              />
+              <div class="hero-photo-fallback" id="hero-photo-fallback" hidden>
+                <svg viewBox="0 0 120 150" width="92" height="115" aria-hidden="true">
+                  <circle cx="60" cy="52" r="22" fill="currentColor" opacity="0.14"></circle>
+                  <path d="M22 146c4-30 20-48 38-48s34 18 38 48" fill="currentColor" opacity="0.14"></path>
+                </svg>
+                <span class="photo-hint">profile.jpg</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- RIGHT: Professional Identity -->
+          <div class="hero-col hero-right" id="hero-right">
+            <p class="hero-role">Software Developer</p>
+            <p class="hero-tagline">Building intelligent solutions through code.</p>
+          </div>
+        </div>
+
+        <!-- Subtle bottom metadata bar -->
+        <div class="hero-footer-bar">
+          <span class="hero-availability">
+            <span class="avail-dot" aria-hidden="true"></span>
+            AVAILABLE FOR OPPORTUNITIES
+          </span>
+
+          <a class="hero-scroll-link" href="#about" aria-label="Scroll to About">
+            SCROLL <span aria-hidden="true">&darr;</span>
+          </a>
+
+          <span class="hero-meta hero-meta-right">B.TECH CSE &middot; 2028</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About Me -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01 / About</span>
+          <h2>About Me</h2>
+          <p>Who I am, what I build, and what I am learning next.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="about-lead">
+              I'm a Computer Science undergraduate (Class of 2028) who likes turning ideas into working full-stack and AI-powered applications.
+            </p>
+            <p>
+              My projects range from REST API backends with SQL databases and user authentication to LLM integrations with the Google Gemini API and a client hostel management app (<strong>Hostella</strong>). During my internship at <strong>VIJAS Technologies</strong>, I cleaned and analyzed 5,000+ records with Python, Pandas, and NumPy to prepare data for machine learning workflows.
+            </p>
+            <p>
+              Outside of shipping features, I regularly practice data structures and problem solving, and I'm building strong fundamentals in <strong>application security</strong> — studying the OWASP Top 10, threat modeling, networking, HTTP, the Linux command line, and AI security.
+            </p>
+          </div>
+
+          <aside class="about-facts reveal" id="about-skills" aria-label="Quick profile facts and skills">
+            <div class="about-fact">
+              <span class="about-fact-label">Degree</span>
+              <span class="about-fact-value">B.Tech, CSE · 2024 – 2028</span>
+            </div>
+            <div class="about-fact">
+              <span class="about-fact-label">College</span>
+              <span class="about-fact-value">Geethanjali College of Engineering and Technology</span>
+            </div>
+            <div class="about-fact">
+              <span class="about-fact-label">Focus</span>
+              <span class="about-fact-value">Full-Stack · AI / LLM · Application Security</span>
+            </div>
+            <div class="about-fact">
+              <span class="about-fact-label">Languages</span>
+              <span class="about-fact-value">Python, Java, C, C++, SQL</span>
+            </div>
+            <div class="about-fact">
+              <span class="about-fact-label">Stack</span>
+              <span class="about-fact-value">React.js, Node.js, Express.js, MySQL, Firebase</span>
+            </div>
+            <div class="about-fact">
+              <span class="about-fact-label">Tools</span>
+              <span class="about-fact-value">Git, VS Code, PyCharm, Google Colab</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Experience (always pure black with receding stacked cards) -->
+    <section class="section exp-section" id="experience">
+      <div class="container exp-container">
+        <div class="exp-sticky-head">
+          <div>
+            <span class="section-index">02 / Experience</span>
+            <h2>Experience</h2>
+          </div>
+
+          <div class="exp-head-actions">
+            <span class="exp-scroll-hint">Scroll down &darr;</span>
+            <button class="exp-replay-btn" id="exp-replay" type="button" aria-label="Replay entrance animation">
+              <span aria-hidden="true">&#8635;</span> Replay
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-stack" id="exp-stack">
+          <!-- Card 01: VIJAS Technologies -->
+          <article class="exp-stack-card" data-stack-index="0">
+            <div class="exp-card-top">
+              <p class="exp-inv-meta mask-line">
+                <span class="mask-inner" style="--delay: 0.05s">01 &middot; May 2026 – Jun 2026 &middot; VIJAS Technologies</span>
+              </p>
+              <span class="exp-role-pill">Internship</span>
+            </div>
+
+            <h3 class="exp-inv-title">
+              <span class="mask-line"><span class="mask-inner" style="--delay: 0.14s">Agentic AI</span></span>
+              <span class="mask-line"><span class="mask-inner" style="--delay: 0.24s">Intern</span></span>
+            </h3>
+
+            <div class="exp-inv-grid">
+              <div class="exp-inv-stat">
+                <span class="exp-big-num" id="exp-counter" data-target="5000" data-suffix="+">5,000+</span>
+                <span class="exp-inv-caption mask-line">
+                  <span class="mask-inner" style="--delay: 0.36s">records cleaned &amp; analyzed</span>
+                </span>
+              </div>
+
+              <ul class="exp-inv-list">
+                <li class="mask-line">
+                  <span class="mask-inner" style="--delay: 0.4s">Cleaned and analyzed <strong>5,000+ records</strong> using Python, Pandas, and NumPy — fixing missing values, duplicates, and outliers.</span>
+                </li>
+                <li class="mask-line">
+                  <span class="mask-inner" style="--delay: 0.52s">Worked with mentors to analyze AI problem statements and prepare structured data for machine learning workflows.</span>
+                </li>
+              </ul>
+            </div>
+
+            <ul class="tag-list exp-inv-tags mask-fade" style="--delay: 0.62s">
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Data Cleaning</li>
+              <li>ML Workflows</li>
+            </ul>
+          </article>
+
+          <!-- Card 02: Client Project — Hostella -->
+          <article class="exp-stack-card" data-stack-index="1">
+            <div class="exp-card-top">
+              <p class="exp-inv-meta">02 &middot; Sep 2026 – Oct 2026 &middot; Client Project</p>
+              <span class="exp-role-pill">Freelance</span>
+            </div>
+
+            <h3 class="exp-inv-title">Hostel App<br />Developer</h3>
+
+            <div class="exp-inv-grid">
+              <div class="exp-inv-stat">
+                <span class="exp-big-num">Hostella</span>
+                <span class="exp-inv-caption">built for a client</span>
+              </div>
+
+              <ul class="exp-inv-list">
+                <li>Worked directly for a client to build and refine <strong>Hostella</strong>, a mobile hostel management application covering daily operations and partner access.</li>
+                <li>Implemented management forms, QR code functionality, login and session persistence, PDF renter record handling, and configurable push notifications.</li>
+              </ul>
+            </div>
+
+            <ul class="tag-list exp-inv-tags">
+              <li>Client Project</li>
+              <li>Mobile App</li>
+              <li>Authentication</li>
+              <li>QR Codes</li>
+              <li>Push Notifications</li>
+              <li>PDF</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Projects — White-Bordered Infinite-Loop Cylindrical 3D Frame -->
+    <section class="section projects-section" id="projects">
+      <div class="container proj-cyl-shell">
+        <div class="proj-cyl-frame" id="proj-cyl-frame" tabindex="0" aria-label="Projects cylindrical 3D carousel">
+          <!-- Cylinder View (default) -->
+          <div class="proj-frame-view" id="proj-cyl-view">
+            <div class="proj-cyl-topbar">
+              <div class="proj-cyl-arrows">
+                <button class="proj-cyl-arrow" id="proj-cyl-prev" type="button" aria-label="Previous project">&larr;</button>
+                <button class="proj-cyl-arrow" id="proj-cyl-next" type="button" aria-label="Next project">&rarr;</button>
+              </div>
+            </div>
+
+            <!-- True 360° Infinite-Loop Cylindrical 3D Drum -->
+            <div class="proj-cyl-viewport" id="proj-cyl-viewport">
+              <div class="proj-cyl-ring" id="proj-cyl-ring"></div>
+            </div>
+
+            <p class="proj-cyl-hint">Scroll inside frame to spin loop &middot; Click front card for full README</p>
+          </div>
+
+          <!-- In-Window Software Developer Specification View (opens inside this exact same frame) -->
+          <div class="proj-drawer" id="proj-drawer" role="region" aria-label="Project specification" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Education -->
+    <section class="section" id="education">
+      <div class="container single-col">
+        <div class="section-head">
+          <span class="section-index">04 / Education</span>
+          <h2>Education</h2>
+          <p>Academic background and coursework foundation.</p>
+        </div>
+
+        <div class="stack">
+          <article class="card edu-card reveal">
+            <div class="card-header">
+              <div>
+                <h3>B.Tech, Computer Science (CSE)</h3>
+                <p class="subtitle">Geethanjali College of Engineering and Technology</p>
+              </div>
+              <span class="meta-date">2024 – 2028</span>
+            </div>
+            <p class="score">CGPA: <strong>8.3</strong></p>
+          </article>
+
+          <article class="card edu-card reveal">
+            <div class="card-header">
+              <div>
+                <h3>Intermediate</h3>
+                <p class="subtitle">Sri Chaitanya College, State Board</p>
+              </div>
+              <span class="meta-date">2022 – 2024</span>
+            </div>
+            <p class="score">Score: <strong>9.6</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Achievements & Certifications -->
+    <section class="section section-alt" id="achievements">
+      <div class="container single-col">
+        <div class="section-head">
+          <span class="section-index">05 / Achievements</span>
+          <h2>Achievements &amp; Certifications</h2>
+          <p>Bootcamps, courses, and hackathons completed.</p>
+        </div>
+
+        <article class="card reveal">
+          <ul class="bullet-list achievements-list">
+            <li><strong>Certificate of Merit</strong> — 5-Day LLM Bootcamp, Geethanjali College of Engineering and Technology</li>
+            <li><strong>Programming for Problem Solving</strong> — NPTEL</li>
+            <li><strong>100 Days Python Bootcamp</strong> — Udemy</li>
+            <li><strong>Hackathons</strong> — Participated in Nexovate (GCTC) and VNR Design-a-thon</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 / Contact -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner">
+        <div class="section-head">
+          <span class="section-index">06 / Contact</span>
+          <h2>Get in Touch</h2>
+          <p>Feel free to reach out for internships, collaborations, or project discussions.</p>
+        </div>
+
+        <div class="contact-card card reveal">
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <div class="contact-value-group">
+              <a href="mailto:abhilashbannan@gmail.com">abhilashbannan@gmail.com</a>
+              <button class="copy-btn" id="copy-email" type="button" data-copy="abhilashbannan@gmail.com">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">Phone</span>
+            <a href="tel:8919298003">8919298003</a>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">Profiles</span>
+            <div class="profile-links compact">
+              <a href="#" data-profile="github" title="Add your GitHub URL in index.html">GitHub <span aria-hidden="true">&nearr;</span></a>
+              <a href="#" data-profile="linkedin" title="Add your LinkedIn URL in index.html">LinkedIn <span aria-hidden="true">&nearr;</span></a>
+              <a href="https://leetcode.com/u/abhilashbannan/" target="_blank" rel="noopener noreferrer">LeetCode <span aria-hidden="true">&nearr;</span></a>
+              <a href="#" data-profile="codechef" title="Add your CodeChef URL in index.html">CodeChef <span aria-hidden="true">&nearr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>&copy; <span id="year">2026</span> Abhilash Bannan</p>
+          <a href="#top">Back to top &uarr;</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=31"></script>
+</body>
+</html>

@@ -830,8 +830,17 @@
     sideDotsEl.classList.toggle('dots-on-light', Boolean(dotsHero || dotsProj));
     sideDotsEl.classList.toggle('dots-on-dark', Boolean(!dotsHero && !dotsProj && (dotsAbout || dotsExp)));
   };
-  window.addEventListener('scroll', syncChromeContrast, { passive: true });
-  window.addEventListener('resize', syncChromeContrast, { passive: true });
+  let chromeRaf = null;
+  const requestChromeContrast = () => {
+    if (!chromeRaf) {
+      chromeRaf = requestAnimationFrame(() => {
+        chromeRaf = null;
+        syncChromeContrast();
+      });
+    }
+  };
+  window.addEventListener('scroll', requestChromeContrast, { passive: true });
+  window.addEventListener('resize', requestChromeContrast, { passive: true });
   syncChromeContrast();
 
   // Toast helper
@@ -1415,10 +1424,7 @@
 
     menuToggle.addEventListener('click', () => {
       const isOpen = navMenu.classList.toggle('open');
-      if (tpNav) {
-        tpNav.classList.toggle('menu-open', isOpen);
-        if (isOpen) tpNav.classList.remove('is-hidden');
-      }
+      if (tpNav) tpNav.classList.toggle('menu-open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
       menuToggle.textContent = isOpen ? 'Close' : 'Menu';
@@ -1443,33 +1449,29 @@
     }, { passive: true });
   }
 
-  if (tpNav) {
-    let lastScrollY = window.scrollY || 0;
-    let navRaf = null;
-
-    const updateNavVisibility = () => {
-      navRaf = null;
-      const currentY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      const delta = currentY - lastScrollY;
-      const menuOpen = navMenu && navMenu.classList.contains('open');
-      const hasFocus = tpNav.contains(document.activeElement);
-
-      if (menuOpen || hasFocus || currentY < 60) {
-        tpNav.classList.remove('is-hidden');
-      } else if (delta > 6) {
-        tpNav.classList.remove('is-hidden'); // navbar stays fixed
-      } else if (delta < -6) {
-        tpNav.classList.remove('is-hidden');
-      }
-      lastScrollY = currentY;
+  // Hero -> About overlap veil (cached heroH = zero layout reflow during scroll; hero stays full 100% size)
+  const heroPushEl = document.getElementById('top');
+  if (heroPushEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let heroPushRaf = null;
+    let cachedHeroH = Math.max(1, heroPushEl.offsetHeight || window.innerHeight || 900);
+    const updateHeroOverlap = () => {
+      heroPushRaf = null;
+      const sy = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+      const p = Math.min(1, sy / cachedHeroH);
+      const veil = p <= 0.001 ? 0 : Math.min(0.42, p * 0.46);
+      heroPushEl.style.setProperty('--hero-veil', veil.toFixed(3));
     };
 
-    const requestNavVisibility = () => {
-      if (!navRaf) navRaf = requestAnimationFrame(updateNavVisibility);
+    const requestHeroOverlap = () => {
+      if (!heroPushRaf) heroPushRaf = requestAnimationFrame(updateHeroOverlap);
     };
 
-    window.addEventListener('scroll', requestNavVisibility, { passive: true });
-    tpNav.addEventListener('focusin', () => tpNav.classList.remove('is-hidden'));
+    window.addEventListener('scroll', requestHeroOverlap, { passive: true });
+    window.addEventListener('resize', () => {
+      cachedHeroH = Math.max(1, heroPushEl.offsetHeight || window.innerHeight || 900);
+      requestHeroOverlap();
+    }, { passive: true });
+    updateHeroOverlap();
   }
 
   // Copy email button
@@ -1540,11 +1542,23 @@
             }
           });
         },
-        { threshold: 0.05, rootMargin: '-15% 0px -45% 0px' }
+        { threshold: 0.08, rootMargin: '-5% 0px -18% 0px' }
       );
       expObserver.observe(expSection);
     } else {
       triggerExpAnimation();
+    }
+
+    // Re-trigger the E -> xperience reveal cleanly when jumping via the navbar link
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('.tp-links a[href="#experience"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          expSection.classList.remove('exp-in-view');
+          void expSection.offsetWidth;
+          expAnimatedOnce = true;
+          triggerExpAnimation();
+        });
+      });
     }
   }
 
@@ -1563,9 +1577,9 @@
         tlRaf = null;
         const rect = expTimeline.getBoundingClientRect();
         const vh = window.innerHeight || 800;
-        // Start drawing once the timeline enters lower-middle viewport; reach 100% smoothly as you scroll past
-        const startY = vh * 0.78;
-        const endY = vh * 0.28;
+        // Start drawing as timeline enters lower viewport; finish cleanly before leaving Experience
+        const startY = vh * 0.80;
+        const endY = vh * 0.56;
         const totalTravel = Math.max(1, rect.height + (startY - endY));
         const raw = (startY - rect.top) / totalTravel;
         const progress = Math.max(0, Math.min(1, raw));
@@ -1595,7 +1609,7 @@
     }
   }
 
-  // Experience watercolour splashes are handled by splash/splash.js
+  // Experience background uses CSS Cobalt/Orange noise gradient (.exp-bg / .exp-grain)
 
   // Projects: True Cylindrical 3D Carousel + Curved In-Page Developer Spec Drawer
   const projectsData = [
@@ -3792,6 +3806,120 @@
     sections.forEach((section) => sectionObserver.observe(section));
     setActiveSection(sections[0].id);
   }
+
+  // Silky 60fps half-viewport settle glide (custom rAF cubic-out curve + behavior:'instant'
+  // so CSS scroll-behavior: smooth never fights or double-eases our animation)
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const snapSections = Array.from(document.querySelectorAll('main > section[id]'));
+    if (snapSections.length < 2) return;
+
+    let idleTimer = null;
+    let glideRaf = null;
+    let cachedTops = [];
+
+    const measureSections = () => {
+      cachedTops = snapSections.map((el) => ({
+        el,
+        top: el.id === 'top' ? 0 : el.offsetTop,
+        height: el.offsetHeight || window.innerHeight || 900
+      }));
+    };
+    measureSections();
+
+    const canSnapNow = () => {
+      if (document.documentElement.hasAttribute('data-loader')) return false;
+      if (navMenu && navMenu.classList.contains('open')) return false;
+      const projDrawerEl = document.getElementById('proj-drawer');
+      if (projDrawerEl && !projDrawerEl.hidden) return false;
+      return true;
+    };
+
+    const stopGlide = () => {
+      if (glideRaf) {
+        cancelAnimationFrame(glideRaf);
+        glideRaf = null;
+      }
+      clearTimeout(idleTimer);
+    };
+
+    // Smooth deceleration curve (starts gently with existing momentum, lands soft with zero bounce)
+    const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+
+    const glideTo = (goal) => {
+      stopGlide();
+      const startY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+      const dist = goal - startY;
+      if (Math.abs(dist) <= 2) return;
+
+      const vh = window.innerHeight || 900;
+      const dur = Math.max(320, Math.min(580, 260 + (Math.abs(dist) / vh) * 520));
+      const t0 = performance.now();
+
+      const frame = (now) => {
+        const u = Math.min(1, (now - t0) / dur);
+        const y = startY + dist * easeOutQuart(u);
+        window.scrollTo({ top: y, behavior: 'instant' });
+        if (u < 1) {
+          glideRaf = requestAnimationFrame(frame);
+        } else {
+          window.scrollTo({ top: goal, behavior: 'instant' });
+          glideRaf = null;
+        }
+      };
+
+      glideRaf = requestAnimationFrame(frame);
+    };
+
+    const snapToNearestHalf = () => {
+      idleTimer = null;
+      if (glideRaf || !canSnapNow()) return;
+
+      const sy = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+      const vh = window.innerHeight || 900;
+      const midY = sy + vh * 0.5;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+      if (sy >= maxScroll - 6) return;
+
+      let targetSec = null;
+      for (let i = 0; i < cachedTops.length; i++) {
+        const s = cachedTops[i];
+        if (midY >= s.top && midY < s.top + s.height) {
+          targetSec = s;
+          break;
+        }
+      }
+      if (!targetSec) return;
+
+      // Magnet cleanly INTO #experience when arriving from above (#projects),
+      // but never pull back up once you've reached or scrolled past its top.
+      if (targetSec.el.id === 'experience' && sy >= targetSec.top - 10) return;
+
+      // Keep any other tall sections freely scrollable through their middle
+      if (targetSec.height > vh + 40 && Math.abs(sy - targetSec.top) > vh * 0.48) return;
+
+      const goal = Math.max(0, Math.min(maxScroll, targetSec.top));
+      const diff = Math.abs(sy - goal);
+      if (diff <= 10 || diff > vh * 0.56) return;
+
+      glideTo(goal);
+    };
+
+    const onScroll = () => {
+      if (glideRaf) return;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(snapToNearestHalf, 95);
+    };
+
+    window.addEventListener('wheel', stopGlide, { passive: true });
+    window.addEventListener('touchstart', stopGlide, { passive: true });
+    window.addEventListener('pointerdown', stopGlide, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      measureSections();
+    }, { passive: true });
+    window.addEventListener('load', measureSections, { once: true });
+  })();
 
   // Subtle keyboard chapter navigation (j / k)
   document.addEventListener('keydown', (event) => {
