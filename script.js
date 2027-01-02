@@ -1929,20 +1929,26 @@
       }
     };
 
+    // Sizes only change on resize, so measure once instead of forcing a layout every frame
+    let cardWidth = 0;
+    let railTravel = 0;
+    window.addEventListener('resize', () => { cardWidth = 0; railTravel = 0; }, { passive: true });
+
     const updateRail = () => {
       if (!railFillEl) return;
       const rail = railFillEl.parentElement;
       if (!rail) return;
       const norm = (((-currentRot / 360) % 1) + 1) % 1;
-      const maxShift = rail.offsetWidth - railFillEl.offsetWidth;
-      railFillEl.style.transform = `translate3d(${(norm * maxShift).toFixed(1)}px, 0, 0)`;
+      railTravel = railTravel || rail.offsetWidth - railFillEl.offsetWidth;
+      railFillEl.style.transform = `translate3d(${(norm * railTravel).toFixed(1)}px, 0, 0)`;
     };
 
     const renderCylinder = () => {
       if (!desktopMq.matches || prefersReducedMotion || isIntroRunning()) return;
       cylRing.style.transform = '';
 
-      const cardW = cylCards[0] ? cylCards[0].offsetWidth : 560;
+      cardWidth = cardWidth || (cylCards[0] ? cylCards[0].offsetWidth : 560);
+      const cardW = cardWidth;
       const R = Math.max(cardW * 2.05, 980);
       const speed = Math.min(20, Math.abs(velRot));
       const dynamicPitch = Math.max(-4.5, Math.min(4.5, velRot * 0.22));
@@ -1956,6 +1962,9 @@
       // Corner-only motion blur triggers strictly when rotational speed is very high (fast flicks / rapid spins)
       const highSpeedThreshold = 15;
       const cornerBlur = speed > highSpeedThreshold ? Math.min(1, (speed - highSpeedThreshold) / 14) : 0;
+
+      cylFrame.classList.toggle('is-spinning', speed > 0.04);
+      cylFrame.classList.toggle('is-fast', cornerBlur > 0.01);
 
       // Flare thin horizontal speed streaks & breathe ambient glow proportionally to high flick speed
       if (speedLinesEl) {
@@ -2024,21 +2033,24 @@
     };
 
     // Real damped spring physics loop (velocity, stiffness, damping + smooth active card tilt)
-    const tickAnimation = () => {
+    let lastTick = 0;
+    const tickAnimation = (now) => {
       if (isIntroRunning()) {
         animRaf = null;
         return;
       }
       const stiffness = isDragging ? 0.28 : 0.11;
       const damping = isDragging ? 0.62 : 0.78;
-      const force = (targetRot - currentRot) * stiffness;
-      velRot = (velRot + force) * damping;
-      currentRot += velRot;
-
-      // Smooth front-card tilt & wing-spread decay
-      tiltCurX += (tiltTargetX - tiltCurX) * 0.14;
-      tiltCurY += (tiltTargetY - tiltCurY) * 0.14;
-      openSpreadCur += (openSpreadTarget - openSpreadCur) * 0.14;
+      // Slower devices run extra physics steps so rotation takes the same time as at 60fps
+      const steps = lastTick ? Math.min(4, Math.max(1, Math.round((now - lastTick) / 16.7))) : 1;
+      lastTick = now;
+      for (let s = 0; s < steps; s += 1) {
+        velRot = (velRot + (targetRot - currentRot) * stiffness) * damping;
+        currentRot += velRot;
+        tiltCurX += (tiltTargetX - tiltCurX) * 0.14;
+        tiltCurY += (tiltTargetY - tiltCurY) * 0.14;
+        openSpreadCur += (openSpreadTarget - openSpreadCur) * 0.14;
+      }
 
       const settled =
         Math.abs(targetRot - currentRot) < 0.04 &&
@@ -2064,7 +2076,10 @@
 
     const scheduleAnimate = () => {
       if (isIntroRunning()) return;
-      if (!animRaf) animRaf = requestAnimationFrame(tickAnimation);
+      if (!animRaf) {
+        lastTick = 0;
+        animRaf = requestAnimationFrame(tickAnimation);
+      }
     };
 
     const snapToNearest = () => {

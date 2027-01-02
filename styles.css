@@ -2473,3 +2473,19 @@ main > section { background-color: transparent; }
   main>section.hero::after { opacity: 0 !important; }
   .hero-photo-closed { display: none !important; }
 }
+
+/* Project carousel performance */
+.proj-cyl-img-corner-blur, .proj-card-corner-blur { visibility: hidden; }
+.proj-cyl-frame.is-fast .proj-cyl-img-corner-blur, .proj-cyl-frame.is-fast .proj-card-corner-blur { visibility: visible; }
+.proj-cyl-frame.is-spinning .proj-cyl-img { transition: none; }
+.proj-cyl-frame.is-spinning .proj-cyl-card { will-change: transform, opacity; }
+
+/* Lite mode for weak devices: same content and interactions, cheaper decoration */
+html.lite body::after, html.lite .grain-bg::after, html.lite main > section.about-section::after,
+html.lite main > section.section-alt::after, html.lite main > section.contact-section::after { display: none; }
+html.lite .exp-ribbon { animation: none !important; will-change: auto !important; }
+html.lite * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lite .proj-cyl-img-corner-blur, html.lite .proj-card-corner-blur { display: none; }
+html.lite .proj-cyl-card { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); transition: none; }
+html.lite #achievements .av-grain { display: none; }
+html.lite #achievements .av-bg::before, html.lite #achievements .av-bg::after, html.lite #achievements .av-tray::before { animation: none; }

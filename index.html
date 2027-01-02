@@ -32,7 +32,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=229" />
+  <link rel="stylesheet" href="styles.css?v=22991" />
   <noscript>
     <style>
       .preloader { display: none !important; }
@@ -46,6 +46,30 @@
       if (!noMotion) {
         document.documentElement.setAttribute('data-loader', 'pending');
       }
+    })();
+  </script>
+  <script>
+    // Adaptive performance: weak devices get html.lite (fewer decorative effects). Test with ?lite=1 or ?lite=0.
+    (() => {
+      const root = document.documentElement;
+      const forced = new URLSearchParams(location.search).get('lite');
+      if (forced === '0') return;
+      const weak = forced === '1' || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 || Boolean(navigator.connection && navigator.connection.saveData);
+      if (weak) { root.classList.add('lite'); return; }
+      // Otherwise measure real frame times during the first scroll
+      addEventListener('scroll', () => {
+        const gaps = [];
+        let last = 0;
+        const sample = (now) => {
+          if (document.hidden) return;
+          if (last) gaps.push(now - last);
+          last = now;
+          if (gaps.length < 90) { requestAnimationFrame(sample); return; }
+          gaps.sort((a, b) => a - b);
+          if (gaps[45] > 26) root.classList.add('lite'); // under about 38 fps
+        };
+        requestAnimationFrame(sample);
+      }, { passive: true, once: true });
     })();
   </script>
 </head>
@@ -872,7 +896,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=211"></script>
+  <script src="script.js?v=2119"></script>
   <link rel="stylesheet" href="achievements-app/achievements.css?v=222">
   <script src="achievements-app/achievements.js?v=222" defer></script>
 </body>
